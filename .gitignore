@@ -1,0 +1,44 @@
+# Secrets & local credentials
+.env
+.env.*
+!.env.example
+*.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
+*.bak
+*session*.json
+**/profiles/
+**/state/
+**/tts/
+**/stt/
+**/knowledge/
+**/knowledge_src/
+
+# Build outputs & binaries
+**/build/
+**/.gradle/
+**/node_modules/
+**/__pycache__/
+*.pyc
+*.exe
+*.zip
+*.part
+*.tmp
+*.log
+launcher/publish/
+launcher/WatermeloniaLauncher*.exe
+assistant/LocalAssistant.exe
+mission-control/MissionControl.exe
+datapacks/*.zip
+
+# OS junk
+Thumbs.db
+.DS_Store
+desktop.ini

@@ -1,0 +1,230 @@
+name: Build & Sign Watermelonia Launcher
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      include_companion_apps:
+        description: 'Also build optional companion apps (MissionControl.exe & LocalAssistant.exe)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows EXEs (Watermelonia Launcher)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Player & Admin editions (.NET Framework 4.x csc.exe)
+        shell: pwsh
+        run: |
+          .\launcher\build.ps1 -Edition Both
+
+      - name: Verify outputs and compute SHA-1 / SHA-256 checksums
+        id: hashes
+        shell: pwsh
+        run: |
+          $player = "launcher/WatermeloniaLauncher-Player.exe"
+          $admin  = "launcher/WatermeloniaLauncher-Admin.exe"
+
+          if (-not (Test-Path $player)) { throw "Missing $player" }
+          if (-not (Test-Path $admin))  { throw "Missing $admin" }
+
+          $playerHash   = (Get-FileHash -Path $player -Algorithm SHA1).Hash
+          $adminHash    = (Get-FileHash -Path $admin  -Algorithm SHA1).Hash
+          $playerSha256 = (Get-FileHash -Path $player -Algorithm SHA256).Hash
+          $adminSha256  = (Get-FileHash -Path $admin  -Algorithm SHA256).Hash
+
+          Write-Host "Player SHA-1:   $playerHash"
+          Write-Host "Admin  SHA-1:   $adminHash"
+          Write-Host "Player SHA-256: $playerSha256"
+          Write-Host "Admin  SHA-256: $adminSha256"
+
+          "player_sha1=$playerHash"     >> $env:GITHUB_OUTPUT
+          "admin_sha1=$adminHash"       >> $env:GITHUB_OUTPUT
+          "player_sha256=$playerSha256" >> $env:GITHUB_OUTPUT
+          "admin_sha256=$adminSha256"   >> $env:GITHUB_OUTPUT
+
+          @"
+          ## Watermelonia Launcher Build Artifacts
+          | File | SHA-1 | SHA-256 |
+          | --- | --- | --- |
+          | ``WatermeloniaLauncher-Player.exe`` | ``$playerHash`` | ``$playerSha256`` |
+          | ``WatermeloniaLauncher-Admin.exe``  | ``$adminHash``  | ``$adminSha256``  |
+          "@ | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+
+      - name: Stage unsigned launcher binaries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/unsigned | Out-Null
+          Copy-Item "launcher/WatermeloniaLauncher-Player.exe" "dist/unsigned/"
+          Copy-Item "launcher/WatermeloniaLauncher-Admin.exe"  "dist/unsigned/"
+
+      - name: Upload unsigned launcher binaries (SignPath input artifact)
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: watermelonia-launcher-unsigned
+          path: dist/unsigned/*.exe
+          retention-days: 30
+
+      # ------------------------------------------------------------------
+      # SignPath Foundation OSS Code Signing (disabled until approved)
+      # To enable:
+      #   1. Complete SignPath Foundation approval (see launcher/PUBLISHING_AND_SIGNING.md)
+      #   2. Add secret: SIGNPATH_API_TOKEN
+      #   3. Add variables:
+      #        SIGNPATH_ENABLED=true
+      #        SIGNPATH_ORGANIZATION_ID
+      #        SIGNPATH_PROJECT_SLUG
+      #        SIGNPATH_SIGNING_POLICY_SLUG
+      #        SIGNPATH_ARTIFACT_CONFIG_SLUG
+      #   4. Uncomment the two steps below.
+      # ------------------------------------------------------------------
+      # - name: Submit launcher signing request to SignPath Foundation
+      #   if: github.event_name != 'pull_request' && vars.SIGNPATH_ENABLED == 'true'
+      #   uses: signpath/github-action-submit-signing-request@v1
+      #   with:
+      #     api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+      #     organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+      #     project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+      #     signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+      #     github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+      #     artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIG_SLUG }}
+      #     wait-for-completion: true
+      #     output-artifact-directory: dist/signed
+      #
+      # - name: Upload signed launcher artifacts
+      #   if: github.event_name != 'pull_request' && vars.SIGNPATH_ENABLED == 'true'
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: watermelonia-launcher-signed
+      #     path: dist/signed/*
+      #     retention-days: 90
+
+  # --------------------------------------------------------------------
+  # Optional: Build companion open-source Windows apps in the same repo
+  # so a single SignPath Foundation project can sign ALL of them.
+  # Enable by either:
+  #   - Running workflow_dispatch with include_companion_apps=true, OR
+  #   - Setting repository variable BUILD_COMPANION_APPS=true
+  # --------------------------------------------------------------------
+  build-companion-apps:
+    name: Build Companion Apps (MissionControl & LocalAssistant)
+    runs-on: windows-latest
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.include_companion_apps == true) ||
+      vars.BUILD_COMPANION_APPS == 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build MissionControl.exe and LocalAssistant.exe (.NET Framework 4.x csc.exe)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $fw  = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319"
+          $csc = Join-Path $fw "csc.exe"
+          $wpf = Join-Path $fw "WPF"
+
+          if (-not (Test-Path $csc)) { throw "csc.exe not found at $csc" }
+
+          New-Item -ItemType Directory -Force -Path dist/companions-unsigned | Out-Null
+
+          Write-Host "Compiling MissionControl.exe ..."
+          & $csc /nologo /target:winexe /platform:anycpu /optimize+ /utf8output `
+            /out:dist/companions-unsigned/MissionControl.exe `
+            /r:"$wpf\PresentationFramework.dll" `
+            /r:"$wpf\PresentationCore.dll" `
+            /r:"$wpf\WindowsBase.dll" `
+            /r:"$fw\System.Xaml.dll" `
+            /r:"$fw\System.Web.Extensions.dll" `
+            mission-control/MissionControl.cs
+          if ($LASTEXITCODE -ne 0) { throw "MissionControl.cs build failed ($LASTEXITCODE)" }
+
+          Write-Host "Compiling LocalAssistant.exe ..."
+          & $csc /nologo /target:winexe /platform:anycpu /optimize+ /utf8output `
+            /win32icon:assistant/assistant.ico `
+            /out:dist/companions-unsigned/LocalAssistant.exe `
+            /r:"$wpf\PresentationFramework.dll" `
+            /r:"$wpf\PresentationCore.dll" `
+            /r:"$wpf\WindowsBase.dll" `
+            /r:"$wpf\System.Speech.dll" `
+            /r:"$fw\System.Xaml.dll" `
+            /r:"$fw\System.Web.Extensions.dll" `
+            assistant/LocalAssistant.cs
+          if ($LASTEXITCODE -ne 0) { throw "LocalAssistant.cs build failed ($LASTEXITCODE)" }
+
+      - name: Verify outputs and compute SHA-1 / SHA-256 checksums
+        id: companion-hashes
+        shell: pwsh
+        run: |
+          $mc = "dist/companions-unsigned/MissionControl.exe"
+          $la = "dist/companions-unsigned/LocalAssistant.exe"
+
+          if (-not (Test-Path $mc)) { throw "Missing $mc" }
+          if (-not (Test-Path $la)) { throw "Missing $la" }
+
+          $mcSha1   = (Get-FileHash -Path $mc -Algorithm SHA1).Hash
+          $laSha1   = (Get-FileHash -Path $la -Algorithm SHA1).Hash
+          $mcSha256 = (Get-FileHash -Path $mc -Algorithm SHA256).Hash
+          $laSha256 = (Get-FileHash -Path $la -Algorithm SHA256).Hash
+
+          "missioncontrol_sha1=$mcSha1"     >> $env:GITHUB_OUTPUT
+          "localassistant_sha1=$laSha1"     >> $env:GITHUB_OUTPUT
+          "missioncontrol_sha256=$mcSha256" >> $env:GITHUB_OUTPUT
+          "localassistant_sha256=$laSha256" >> $env:GITHUB_OUTPUT
+
+          @"
+          ## Companion Apps Build Artifacts
+          | File | SHA-1 | SHA-256 |
+          | --- | --- | --- |
+          | ``MissionControl.exe`` | ``$mcSha1`` | ``$mcSha256`` |
+          | ``LocalAssistant.exe`` | ``$laSha1`` | ``$laSha256`` |
+          "@ | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+
+      - name: Upload unsigned companion binaries (SignPath input artifact)
+        id: upload-companions-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: watermelonia-companions-unsigned
+          path: dist/companions-unsigned/*.exe
+          retention-days: 30
+
+      # ------------------------------------------------------------------
+      # Optional SignPath signing step for companion apps (disabled until approved)
+      # Uncomment after approval and set SIGNPATH_COMPANIONS_ARTIFACT_CONFIG_SLUG
+      # (or reuse SIGNPATH_ARTIFACT_CONFIG_SLUG if configured for all EXEs).
+      # ------------------------------------------------------------------
+      # - name: Submit companion apps signing request to SignPath Foundation
+      #   if: github.event_name != 'pull_request' && vars.SIGNPATH_ENABLED == 'true'
+      #   uses: signpath/github-action-submit-signing-request@v1
+      #   with:
+      #     api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+      #     organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+      #     project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+      #     signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+      #     github-artifact-id: ${{ steps.upload-companions-unsigned.outputs.artifact-id }}
+      #     artifact-configuration-slug: ${{ vars.SIGNPATH_COMPANIONS_ARTIFACT_CONFIG_SLUG || vars.SIGNPATH_ARTIFACT_CONFIG_SLUG }}
+      #     wait-for-completion: true
+      #     output-artifact-directory: dist/companions-signed
+      #
+      # - name: Upload signed companion artifacts
+      #   if: github.event_name != 'pull_request' && vars.SIGNPATH_ENABLED == 'true'
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: watermelonia-companions-signed
+      #     path: dist/companions-signed/*
+      #     retention-days: 90
