@@ -171,7 +171,7 @@ namespace WatermeloniaLauncher
             string tempPath = profile.ProfilesJsonPath + ".watermelonia.tmp";
             try
             {
-                File.WriteAllText(tempPath, updatedJson, Encoding.UTF8);
+                File.WriteAllText(tempPath, updatedJson, new UTF8Encoding(false));
                 SettingsService.ReplaceFileAtomic(tempPath, profile.ProfilesJsonPath);
             }
             catch

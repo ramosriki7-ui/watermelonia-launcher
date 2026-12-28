@@ -175,7 +175,7 @@ namespace WatermeloniaLauncher
             string tempPath = SettingsFilePath + ".tmp";
             try
             {
-                File.WriteAllText(tempPath, json, System.Text.Encoding.UTF8);
+                File.WriteAllText(tempPath, json, new System.Text.UTF8Encoding(false));
                 ReplaceFileAtomic(tempPath, SettingsFilePath);
             }
             catch

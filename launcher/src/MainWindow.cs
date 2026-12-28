@@ -120,6 +120,9 @@ namespace WatermeloniaLauncher
 
         // Pack Sync tab controls
         private bool _packSyncLoadedOnce = false;
+        private bool _modsLoadedOnce = false;
+        private bool _packsLoadedOnce = false;
+        private bool _countsLoadedOnce = false;
 #if ADMIN_EDITION
         private TextBox _packSourceBox;
 #else
@@ -580,7 +583,11 @@ namespace WatermeloniaLauncher
 
             if (key == "mods")
             {
-                RefreshInstalledMods();
+                if (!_modsLoadedOnce)
+                {
+                    _modsLoadedOnce = true;
+                    RefreshInstalledMods();
+                }
                 if (_modsShowBrowser && !_modsBrowserLoaded)
                 {
                     SearchModrinthMods();
@@ -588,7 +595,11 @@ namespace WatermeloniaLauncher
             }
             else if (key == "packs")
             {
-                RefreshInstalledPacks();
+                if (!_packsLoadedOnce)
+                {
+                    _packsLoadedOnce = true;
+                    RefreshInstalledPacks();
+                }
                 if (_packsShowBrowser && _packsBrowserLoadedKey != _activePackSubfolder)
                 {
                     SearchModrinthPacks();
@@ -596,16 +607,20 @@ namespace WatermeloniaLauncher
             }
             else if (key == "packsync")
             {
-                RefreshPackSyncLocalState();
                 if (!_packSyncLoadedOnce)
                 {
                     _packSyncLoadedOnce = true;
+                    RefreshPackSyncLocalState();
                     LoadPackManifestPreview();
                 }
             }
             else if (key == "play")
             {
-                RefreshInstanceCounts();
+                if (!_countsLoadedOnce)
+                {
+                    _countsLoadedOnce = true;
+                    RefreshInstanceCounts();
+                }
             }
         }
 
@@ -2288,6 +2303,9 @@ namespace WatermeloniaLauncher
 
                     RunOnUi(delegate
                     {
+                        _modsLoadedOnce = false;
+                        _packsLoadedOnce = false;
+                        _countsLoadedOnce = true;
                         RefreshInstanceCounts();
                         RefreshPackSyncLocalState();
                         int changed = report.Downloaded + report.Updated + report.Disabled;
@@ -2427,6 +2445,9 @@ namespace WatermeloniaLauncher
                     {
                         _launchBtn.IsEnabled = true;
                         _launchBtn.Content = "Launch Minecraft";
+                        _modsLoadedOnce = false;
+                        _packsLoadedOnce = false;
+                        _countsLoadedOnce = true;
                         RefreshInstanceCounts();
                         RefreshPackSyncLocalState();
                         SetPlayPackStatus(finalStatus, finalDot);
@@ -3599,6 +3620,9 @@ namespace WatermeloniaLauncher
                         _packSyncBtn.IsEnabled = true;
                         _packPreviewBtn.IsEnabled = true;
                         _packSyncBtn.Content = "Sync Pack";
+                        _modsLoadedOnce = false;
+                        _packsLoadedOnce = false;
+                        _countsLoadedOnce = true;
                         RefreshPackSyncLocalState();
                         RefreshInstanceCounts();
                         LoadPackManifestPreview();

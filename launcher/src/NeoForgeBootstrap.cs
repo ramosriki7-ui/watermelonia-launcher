@@ -73,7 +73,7 @@ namespace WatermeloniaLauncher
                 profiles[PROFILE_KEY] = entry;
 
                 string tmp = profilesPath + ".watermelonia.tmp";
-                File.WriteAllText(tmp, JsonHelper.SerializePretty(root), Encoding.UTF8);
+                File.WriteAllText(tmp, JsonHelper.SerializePretty(root), new UTF8Encoding(false));
                 SettingsService.ReplaceFileAtomic(tmp, profilesPath);
             }
             catch
