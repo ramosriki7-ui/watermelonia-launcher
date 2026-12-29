@@ -1,6 +1,6 @@
 param(
     [switch]$SkipIcon,
-    [ValidateSet("Both", "Player", "Admin")]
+    [ValidateSet("Both", "All", "Player", "Admin", "Store")]
     [string]$Edition = "Both",
     [string]$OutExeName = "",
     [string]$SignCertThumbprint = "",
@@ -12,7 +12,9 @@ $ErrorActionPreference = "Stop"
 $LauncherDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $AssetsDir = Join-Path (Split-Path -Parent $LauncherDir) "assets"
 $PngPath = Join-Path $AssetsDir "watermelonia-icon.png"
-$BgJpgPath = Join-Path $AssetsDir "alpine-bg.jpg"
+$AlpineJpgPath = Join-Path $AssetsDir "alpine-bg.jpg"
+$SpawnJpgPath = Join-Path $AssetsDir "spawn-citadel.jpg"
+$SkyDocksJpgPath = Join-Path $AssetsDir "sky-docks.jpg"
 $IcoPath = Join-Path $LauncherDir "watermelonia.ico"
 $SrcDir = Join-Path $LauncherDir "src"
 
@@ -78,7 +80,6 @@ function New-MultiSizeIco {
         $fs = New-Object System.IO.FileStream($TargetIco, [System.IO.FileMode]::Create, [System.IO.FileAccess]::Write)
         $bw = New-Object System.IO.BinaryWriter($fs)
         try {
-            # ICONDIR header
             $bw.Write([uint16]0)              # Reserved
             $bw.Write([uint16]1)              # Type (1 = ICO)
             $bw.Write([uint16]$Sizes.Count)   # Image count
@@ -88,14 +89,14 @@ function New-MultiSizeIco {
                 $sz = $Sizes[$i]
                 $data = $pngPayloads[$i]
                 $dimByte = if ($sz -ge 256) { [byte]0 } else { [byte]$sz }
-                $bw.Write($dimByte)            # Width
-                $bw.Write($dimByte)            # Height
-                $bw.Write([byte]0)             # Color count
-                $bw.Write([byte]0)             # Reserved
-                $bw.Write([uint16]1)           # Color planes
-                $bw.Write([uint16]32)          # Bits per pixel
-                $bw.Write([uint32]$data.Length)# Payload size
-                $bw.Write([uint32]$offset)     # Offset from start of file
+                $bw.Write($dimByte)
+                $bw.Write($dimByte)
+                $bw.Write([byte]0)
+                $bw.Write([byte]0)
+                $bw.Write([uint16]1)
+                $bw.Write([uint16]32)
+                $bw.Write([uint32]$data.Length)
+                $bw.Write([uint32]$offset)
                 $offset += $data.Length
             }
 
@@ -129,14 +130,33 @@ function Invoke-LauncherBuild {
         [string]$ExeName
     )
 
-    $OutExe = Join-Path $LauncherDir $ExeName
+    $OutExe = if ([System.IO.Path]::IsPathRooted($ExeName)) { $ExeName } else { Join-Path $LauncherDir $ExeName }
     if (Test-FileLocked $OutExe) {
-        $AltName = [System.IO.Path]::GetFileNameWithoutExtension($ExeName) + ".new.exe"
-        Write-Warning "$ExeName is currently in use (running). Building to $AltName instead."
-        $OutExe = Join-Path $LauncherDir $AltName
+        $AltName = [System.IO.Path]::GetFileNameWithoutExtension($OutExe) + ".new.exe"
+        $AltDir = Split-Path -Parent $OutExe
+        Write-Warning "$([System.IO.Path]::GetFileName($OutExe)) is currently in use (running). Building to $AltName instead."
+        $OutExe = Join-Path $AltDir $AltName
     }
 
-    $DefineSymbol = if ($TargetEdition -eq "Admin") { "ADMIN_EDITION" } else { "PLAYER_EDITION" }
+    $DefineSymbol = "PLAYER_EDITION"
+    if ($TargetEdition -eq "Admin") {
+        $DefineSymbol = "ADMIN_EDITION"
+    } elseif ($TargetEdition -eq "Store") {
+        $DefineSymbol = "STORE_EDITION"
+    }
+
+    $ResourceArgs = @(
+        "/resource:$PngPath,WatermeloniaIcon.png"
+    )
+    if (Test-Path $AlpineJpgPath) {
+        $ResourceArgs += "/resource:$AlpineJpgPath,AlpineBg.jpg"
+    }
+    if (Test-Path $SpawnJpgPath) {
+        $ResourceArgs += "/resource:$SpawnJpgPath,SpawnCitadelBg.jpg"
+    }
+    if (Test-Path $SkyDocksJpgPath) {
+        $ResourceArgs += "/resource:$SkyDocksJpgPath,SkyDocksBg.jpg"
+    }
 
     $ArgsList = @(
         "/nologo",
@@ -147,8 +167,6 @@ function Invoke-LauncherBuild {
         "/utf8output",
         "/define:$DefineSymbol",
         "/win32icon:$IcoPath",
-        "/resource:$PngPath,WatermeloniaIcon.png",
-        "/resource:$BgJpgPath,AlpineBg.jpg",
         "/out:$OutExe",
         "/r:$WpfDir\PresentationFramework.dll",
         "/r:$WpfDir\PresentationCore.dll",
@@ -160,7 +178,7 @@ function Invoke-LauncherBuild {
         "/r:$FwDir\System.Net.Http.dll",
         "/r:$FwDir\System.IO.Compression.dll",
         "/r:$FwDir\System.IO.Compression.FileSystem.dll"
-    ) + $Sources
+    ) + $ResourceArgs + $Sources
 
     Write-Host "Compiling [$TargetEdition] ($($Sources.Count) source files, /define:$DefineSymbol) into $OutExe ..."
     $Output = & $CscExe @ArgsList 2>&1
@@ -213,14 +231,19 @@ function Invoke-LauncherBuild {
     }
 }
 
+$BaseName = if ([string]::IsNullOrWhiteSpace($OutExeName)) {
+    "WatermeloniaLauncher"
+} else {
+    [System.IO.Path]::GetFileNameWithoutExtension($OutExeName)
+}
+
 if ($Edition -eq "Both") {
-    $BaseName = if ([string]::IsNullOrWhiteSpace($OutExeName)) {
-        "WatermeloniaLauncher"
-    } else {
-        [System.IO.Path]::GetFileNameWithoutExtension($OutExeName)
-    }
     Invoke-LauncherBuild -TargetEdition "Player" -ExeName "$BaseName-Player.exe"
     Invoke-LauncherBuild -TargetEdition "Admin" -ExeName "$BaseName-Admin.exe"
+} elseif ($Edition -eq "All") {
+    Invoke-LauncherBuild -TargetEdition "Player" -ExeName "$BaseName-Player.exe"
+    Invoke-LauncherBuild -TargetEdition "Admin" -ExeName "$BaseName-Admin.exe"
+    Invoke-LauncherBuild -TargetEdition "Store" -ExeName "$BaseName-Store.exe"
 } else {
     $TargetName = if ([string]::IsNullOrWhiteSpace($OutExeName)) {
         "WatermeloniaLauncher-$Edition.exe"

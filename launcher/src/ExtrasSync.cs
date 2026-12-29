@@ -491,6 +491,176 @@ namespace WatermeloniaLauncher
             catch { }
         }
 
+        public class ShaderChoice
+        {
+            public string Label { get; set; }
+            public string FileName { get; set; }
+            public bool EnableShaders { get; set; }
+
+            public override string ToString()
+            {
+                return Label;
+            }
+        }
+
+        public static List<ShaderChoice> ListAvailableShaderChoices(string instanceDir)
+        {
+            List<ShaderChoice> list = new List<ShaderChoice>();
+            list.Add(new ShaderChoice { Label = "Shaders Off (Max FPS)", FileName = "", EnableShaders = false });
+
+            Dictionary<string, string> friendlyNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            friendlyNames["ComplementaryReimagined_r5.10.1.zip"] = "Complementary Reimagined (Recommended)";
+            friendlyNames["ComplementaryUnbound_r5.10.1.zip"] = "Complementary Unbound";
+            friendlyNames["BSL_v10.1.10.zip"] = "BSL Shaders";
+            friendlyNames["MakeUp-UltraFast-9.6c.zip"] = "MakeUp - Ultra Fast (Low-End GPU)";
+            friendlyNames["Solas Shader V3.10.zip"] = "Solas Shader (Atmospheric)";
+
+            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            string[] orderedDefaults = new string[]
+            {
+                "ComplementaryReimagined_r5.10.1.zip",
+                "ComplementaryUnbound_r5.10.1.zip",
+                "BSL_v10.1.10.zip",
+                "MakeUp-UltraFast-9.6c.zip",
+                "Solas Shader V3.10.zip"
+            };
+
+            for (int i = 0; i < orderedDefaults.Length; i++)
+            {
+                string fn = orderedDefaults[i];
+                seen.Add(fn);
+                list.Add(new ShaderChoice
+                {
+                    Label = friendlyNames[fn],
+                    FileName = fn,
+                    EnableShaders = true
+                });
+            }
+
+            try
+            {
+                if (!string.IsNullOrEmpty(instanceDir))
+                {
+                    string shDir = Path.Combine(instanceDir, "shaderpacks");
+                    if (Directory.Exists(shDir))
+                    {
+                        string[] zips = Directory.GetFiles(shDir, "*.zip");
+                        Array.Sort(zips, StringComparer.OrdinalIgnoreCase);
+                        for (int i = 0; i < zips.Length; i++)
+                        {
+                            string fn = Path.GetFileName(zips[i]);
+                            if (!string.IsNullOrEmpty(fn) && !seen.Contains(fn))
+                            {
+                                seen.Add(fn);
+                                list.Add(new ShaderChoice
+                                {
+                                    Label = Path.GetFileNameWithoutExtension(fn),
+                                    FileName = fn,
+                                    EnableShaders = true
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+
+            return list;
+        }
+
+        public static void ReadActiveIrisShader(string instanceDir, out bool enabled, out string shaderFile)
+        {
+            enabled = true;
+            shaderFile = DefaultShaderFileName;
+            try
+            {
+                if (string.IsNullOrEmpty(instanceDir)) return;
+                string irisPath = Path.Combine(Path.Combine(instanceDir, "config"), "iris.properties");
+                if (!File.Exists(irisPath)) return;
+
+                string[] lines = File.ReadAllLines(irisPath, Encoding.UTF8);
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    string ln = lines[i].Trim();
+                    if (ln.StartsWith("#") || ln.Length == 0) continue;
+                    int eq = ln.IndexOf('=');
+                    if (eq <= 0) continue;
+                    string k = ln.Substring(0, eq).Trim();
+                    string v = ln.Substring(eq + 1).Trim();
+                    if (string.Equals(k, "enableShaders", StringComparison.OrdinalIgnoreCase))
+                    {
+                        enabled = string.Equals(v, "true", StringComparison.OrdinalIgnoreCase);
+                    }
+                    else if (string.Equals(k, "shaderPack", StringComparison.OrdinalIgnoreCase))
+                    {
+                        shaderFile = v;
+                    }
+                }
+            }
+            catch { }
+        }
+
+        public static void WriteActiveIrisShader(string instanceDir, bool enableShaders, string shaderFileName)
+        {
+            if (string.IsNullOrEmpty(instanceDir)) return;
+            string cfgDir = Path.Combine(instanceDir, "config");
+            Directory.CreateDirectory(cfgDir);
+            string irisPath = Path.Combine(cfgDir, "iris.properties");
+
+            List<string> outLines = new List<string>();
+            bool wroteEnable = false;
+            bool wrotePack = false;
+
+            if (File.Exists(irisPath))
+            {
+                string[] existing = File.ReadAllLines(irisPath, Encoding.UTF8);
+                for (int i = 0; i < existing.Length; i++)
+                {
+                    string ln = existing[i];
+                    string trimmed = ln.Trim();
+                    if (!trimmed.StartsWith("#"))
+                    {
+                        int eq = trimmed.IndexOf('=');
+                        if (eq > 0)
+                        {
+                            string k = trimmed.Substring(0, eq).Trim();
+                            if (string.Equals(k, "enableShaders", StringComparison.OrdinalIgnoreCase))
+                            {
+                                outLines.Add("enableShaders=" + (enableShaders ? "true" : "false"));
+                                wroteEnable = true;
+                                continue;
+                            }
+                            if (string.Equals(k, "shaderPack", StringComparison.OrdinalIgnoreCase))
+                            {
+                                if (!string.IsNullOrEmpty(shaderFileName))
+                                {
+                                    outLines.Add("shaderPack=" + shaderFileName);
+                                }
+                                else
+                                {
+                                    outLines.Add(ln);
+                                }
+                                wrotePack = true;
+                                continue;
+                            }
+                        }
+                    }
+                    outLines.Add(ln);
+                }
+            }
+
+            if (!wroteEnable)
+            {
+                outLines.Add("enableShaders=" + (enableShaders ? "true" : "false"));
+            }
+            if (!wrotePack && !string.IsNullOrEmpty(shaderFileName))
+            {
+                outLines.Add("shaderPack=" + shaderFileName);
+            }
+
+            WriteTextAtomicNoBom(irisPath, string.Join("\n", outLines.ToArray()) + "\n");
+        }
+
         private static void WriteTextAtomicNoBom(string destPath, string content)
         {
             string tmp = destPath + ".tmp";

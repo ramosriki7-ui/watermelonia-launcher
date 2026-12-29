@@ -17,6 +17,17 @@ namespace WatermeloniaLauncher
         public string PackManifestUrl { get; set; }
         public bool AutoSyncPack { get; set; }
 
+        // v1.3.0 UI Customization & Telemetry preferences
+        public string ThemePreset { get; set; }          // emerald | crimson | alpine | brass | graphite
+        public string CustomAccentHex { get; set; }      // optional #RRGGBB override
+        public string BackdropMode { get; set; }         // spawn | tower | alpine | none | custom
+        public int BackdropOpacity { get; set; }         // 0..65 (percent)
+        public string CustomBackdropPath { get; set; }   // user-selected image path
+        public int UiScalePercent { get; set; }          // 90 | 100 | 110
+        public bool CompactSidebar { get; set; }         // true = 68px icon rail
+        public string LaunchBehavior { get; set; }       // keep | minimize | close
+        public bool AutoPingServer { get; set; }         // periodic 20s telemetry refresh
+
         public LauncherSettings()
         {
             ServerHost = "play.watermelonia.org";
@@ -24,12 +35,22 @@ namespace WatermeloniaLauncher
             MinecraftExePath = SettingsService.DetectDefaultMinecraftExe();
             ActiveInstanceDir = SettingsService.GetDefaultMinecraftDir();
             SelectedProfileKey = "";
-            RamGb = 8;
+            RamGb = 12;
             JvmFlags = SettingsService.RecommendedG1GcFlags;
             DefaultLoader = "neoforge";
             DefaultMcVersion = "1.21.1";
             PackManifestUrl = SettingsService.DefaultPackManifestUrl;
             AutoSyncPack = true;
+
+            ThemePreset = "emerald";
+            CustomAccentHex = "";
+            BackdropMode = "spawn";
+            BackdropOpacity = 34;
+            CustomBackdropPath = "";
+            UiScalePercent = 100;
+            CompactSidebar = false;
+            LaunchBehavior = "keep";
+            AutoPingServer = true;
         }
     }
 
@@ -84,7 +105,7 @@ namespace WatermeloniaLauncher
         public MotdSegment()
         {
             Text = "";
-            ColorHex = "#ECF7F1";
+            ColorHex = "#EEF4F6";
             Bold = false;
             Italic = false;
         }
@@ -101,6 +122,7 @@ namespace WatermeloniaLauncher
         public string VersionName { get; set; }
         public string PlainMotd { get; set; }
         public List<MotdSegment> MotdSegments { get; set; }
+        public List<string> SamplePlayers { get; set; }
         public string ErrorMessage { get; set; }
         public DateTime CheckedAt { get; set; }
 
@@ -110,8 +132,79 @@ namespace WatermeloniaLauncher
             VersionName = "";
             PlainMotd = "";
             MotdSegments = new List<MotdSegment>();
+            SamplePlayers = new List<string>();
             ErrorMessage = "";
             CheckedAt = DateTime.Now;
+        }
+    }
+
+    public class LiveMapPlayer
+    {
+        public string Uuid { get; set; }
+        public string Name { get; set; }
+        public double X { get; set; }
+        public double Y { get; set; }
+        public double Z { get; set; }
+        public double Yaw { get; set; }
+        public bool Foreign { get; set; }
+
+        public LiveMapPlayer()
+        {
+            Uuid = "";
+            Name = "Player";
+        }
+
+        public bool IsCompanion
+        {
+            get
+            {
+                return string.Equals(Name, "MelonOps", StringComparison.OrdinalIgnoreCase) ||
+                       string.Equals(Name, "Sprocket", StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
+        public string RoleBadge
+        {
+            get
+            {
+                if (string.Equals(Name, "MelonOps", StringComparison.OrdinalIgnoreCase)) return "HANGAR AI";
+                if (string.Equals(Name, "Sprocket", StringComparison.OrdinalIgnoreCase)) return "ESCORT AI";
+                return "PLAYER";
+            }
+        }
+
+        public string ZoneName
+        {
+            get { return WorldMapService.ClassifySpawnZone(X, Y, Z); }
+        }
+
+        public string CoordsLabel
+        {
+            get { return string.Format("{0:0}, {1:0}, {2:0}", Math.Round(X), Math.Round(Y), Math.Round(Z)); }
+        }
+    }
+
+    public class SpawnLandmark
+    {
+        public string Id { get; set; }
+        public string Title { get; set; }
+        public string Subtitle { get; set; }
+        public string Badge { get; set; }
+        public int X { get; set; }
+        public int Y { get; set; }
+        public int Z { get; set; }
+        public int CameraDistance { get; set; }
+
+        public SpawnLandmark(string id, string title, string subtitle, string badge, int x, int y, int z, int dist)
+        {
+            Id = id;
+            Title = title;
+            Subtitle = subtitle;
+            Badge = badge;
+            X = x;
+            Y = y;
+            Z = z;
+            CameraDistance = dist;
         }
     }
 
@@ -271,9 +364,9 @@ namespace WatermeloniaLauncher
         public PackManifest()
         {
             Name = "Watermelonia Pack";
-            Version = "1.0.0";
+            Version = "4.0.0";
             McVersion = "1.21.1";
-            Loader = "fabric";
+            Loader = "neoforge";
             UpdatedAt = "";
             Mods = new List<PackManifestMod>();
         }

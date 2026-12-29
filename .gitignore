@@ -32,7 +32,11 @@
 *.part
 *.tmp
 *.log
+*.msix
 launcher/publish/
+launcher/msix/staging/
+launcher/launcher-settings.json
+launcher/watermelonia.ico
 launcher/WatermeloniaLauncher*.exe
 assistant/LocalAssistant.exe
 mission-control/MissionControl.exe

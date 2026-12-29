@@ -142,6 +142,22 @@ namespace WatermeloniaLauncher
                 {
                     result.PlayersOnline = JsonHelper.GetInt(playersDict, "online", 0);
                     result.PlayersMax = JsonHelper.GetInt(playersDict, "max", 0);
+                    object[] sampleArr = JsonHelper.GetArray(playersDict, "sample");
+                    if (sampleArr != null)
+                    {
+                        for (int s = 0; s < sampleArr.Length; s++)
+                        {
+                            Dictionary<string, object> pEntry = sampleArr[s] as Dictionary<string, object>;
+                            if (pEntry != null)
+                            {
+                                string pName = StripFormattingCodes(JsonHelper.GetString(pEntry, "name", "")).Trim();
+                                if (!string.IsNullOrEmpty(pName))
+                                {
+                                    result.SamplePlayers.Add(pName);
+                                }
+                            }
+                        }
+                    }
                 }
 
                 if (root.ContainsKey("description"))

@@ -10,26 +10,33 @@ using System.Windows.Threading;
 [assembly: AssemblyTitle("Watermelonia Launcher (Admin)")]
 [assembly: AssemblyDescription("Watermelonia SMP Admin Launcher with Pack Authoring Tools")]
 [assembly: AssemblyProduct("Watermelonia Launcher (Admin)")]
-[assembly: AssemblyInformationalVersion("1.2.0-admin")]
+[assembly: AssemblyInformationalVersion("1.3.0-admin")]
+#elif STORE_EDITION
+[assembly: AssemblyTitle("Watermelonia Launcher")]
+[assembly: AssemblyDescription("Watermelonia SMP Launcher (Microsoft Store Edition)")]
+[assembly: AssemblyProduct("Watermelonia Launcher")]
+[assembly: AssemblyInformationalVersion("1.3.0-store")]
 #else
 [assembly: AssemblyTitle("Watermelonia Launcher")]
 [assembly: AssemblyDescription("Watermelonia SMP Player Launcher")]
 [assembly: AssemblyProduct("Watermelonia Launcher")]
-[assembly: AssemblyInformationalVersion("1.2.0")]
+[assembly: AssemblyInformationalVersion("1.3.0")]
 #endif
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyCompany("Watermelonia")]
+[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyFileVersion("1.3.0.0")]
 
 namespace WatermeloniaLauncher
 {
     public static class Program
     {
         private static readonly object LogLock = new object();
+        private static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(false);
 
         [STAThread]
         public static void Main()
         {
-            // Enforce TLS 1.2 + TLS 1.3 for Modrinth / pack manifest HTTPS calls on .NET Framework 4.x.
+            // Enforce TLS 1.2 + TLS 1.3 for Modrinth / pack manifest / BlueMap HTTPS calls on .NET Framework 4.x.
             ModrinthClient.EnsureTls12();
 
             AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandledException;
@@ -45,7 +52,7 @@ namespace WatermeloniaLauncher
         {
             LogError("UI Exception", e.Exception);
             MessageBox.Show(
-                "An unexpected error occurred:\n\n" + e.Exception.Message + "\n\nDetails written to launcher.log.",
+                "An unexpected error occurred:\n\n" + e.Exception.Message + "\n\nDetails written to:\n" + SettingsService.LogFilePath,
                 SettingsService.WindowTitle,
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
@@ -62,12 +69,17 @@ namespace WatermeloniaLauncher
         {
             try
             {
-                string logPath = Path.Combine(SettingsService.BaseDir, "launcher.log");
+                string logPath = SettingsService.LogFilePath;
+                string parent = Path.GetDirectoryName(logPath);
+                if (!string.IsNullOrEmpty(parent) && !Directory.Exists(parent))
+                {
+                    Directory.CreateDirectory(parent);
+                }
                 StringBuilder sb = new StringBuilder();
                 sb.AppendLine(string.Format("[{0:yyyy-MM-dd HH:mm:ss}] {1}: {2}", DateTime.Now, category, ex != null ? ex.ToString() : "Unknown"));
                 lock (LogLock)
                 {
-                    File.AppendAllText(logPath, sb.ToString(), Encoding.UTF8);
+                    File.AppendAllText(logPath, sb.ToString(), Utf8NoBom);
                 }
             }
             catch
