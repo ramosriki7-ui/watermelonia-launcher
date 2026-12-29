@@ -6,7 +6,7 @@ namespace WatermeloniaLauncher
 {
     public static class SettingsService
     {
-        public const string CURRENT_LAUNCHER_VERSION = "1.2.7";
+        public const string CURRENT_LAUNCHER_VERSION = "1.2.8";
 #if ADMIN_EDITION
         public const string LAUNCHER_UPDATE_URL = "https://watermelonia.org/download/launcher-admin-version.json";
 #else

@@ -77,7 +77,7 @@ namespace WatermeloniaLauncher
             string tmp = path + ".tmp";
             try
             {
-                File.WriteAllText(tmp, json, Encoding.UTF8);
+                File.WriteAllText(tmp, json, new UTF8Encoding(false));
                 SettingsService.ReplaceFileAtomic(tmp, path);
             }
             catch
@@ -501,7 +501,7 @@ namespace WatermeloniaLauncher
             string tmp = outputPath + ".tmp";
             try
             {
-                File.WriteAllText(tmp, json, Encoding.UTF8);
+                File.WriteAllText(tmp, json, new UTF8Encoding(false));
                 SettingsService.ReplaceFileAtomic(tmp, outputPath);
             }
             catch
