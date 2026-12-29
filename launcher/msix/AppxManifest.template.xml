@@ -9,7 +9,7 @@
     Name="__IDENTITY_NAME__"
     Publisher="__PUBLISHER__"
     Version="__VERSION__"
-    ProcessorArchitecture="neutral" />
+    ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>__DISPLAY_NAME__</DisplayName>

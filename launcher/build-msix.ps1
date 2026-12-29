@@ -1,8 +1,8 @@
 param(
-    [string]$IdentityName = "Watermelonia.WatermeloniaLauncher",
-    [string]$Publisher = "CN=00000000-0000-0000-0000-000000000000",
+    [string]$IdentityName = "Jinngapp.WatermeloniaLauncher",
+    [string]$Publisher = "CN=88B40D28-95D7-4884-AD50-BFA797BBD44B",
     [string]$DisplayName = "Watermelonia Launcher",
-    [string]$PublisherDisplayName = "Watermelonia",
+    [string]$PublisherDisplayName = "Jinngapp",
     [string]$Version = "1.3.0.0",
     [string]$OutMsixPath = ""
 )

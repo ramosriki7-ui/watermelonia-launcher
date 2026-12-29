@@ -139,10 +139,12 @@ function Invoke-LauncherBuild {
     }
 
     $DefineSymbol = "PLAYER_EDITION"
+    $PlatformTarget = "anycpu"
     if ($TargetEdition -eq "Admin") {
         $DefineSymbol = "ADMIN_EDITION"
     } elseif ($TargetEdition -eq "Store") {
         $DefineSymbol = "STORE_EDITION"
+        $PlatformTarget = "x64"
     }
 
     $ResourceArgs = @(
@@ -161,7 +163,7 @@ function Invoke-LauncherBuild {
     $ArgsList = @(
         "/nologo",
         "/target:winexe",
-        "/platform:anycpu",
+        "/platform:$PlatformTarget",
         "/optimize+",
         "/warn:4",
         "/utf8output",
