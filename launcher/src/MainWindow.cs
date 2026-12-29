@@ -1003,10 +1003,10 @@ namespace WatermeloniaLauncher
             };
             host.Children.Add(scroll);
 
-            StackPanel content = new StackPanel { Margin = new Thickness(28, 22, 28, 24) };
+            StackPanel content = new StackPanel { Margin = new Thickness(26, 16, 26, 20) };
 
             // Top row: Title + Quick Server Switcher pills
-            Grid topBar = new Grid { Margin = new Thickness(0, 0, 0, 14) };
+            Grid topBar = new Grid { Margin = new Thickness(0, 0, 0, 10) };
             topBar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             topBar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
@@ -1067,12 +1067,12 @@ namespace WatermeloniaLauncher
             Border serverCard = CreateCard(new Thickness(0));
             serverCard.CornerRadius = new CornerRadius(12);
             serverCard.ClipToBounds = true;
-            serverCard.Margin = new Thickness(0, 0, 0, 16);
+            serverCard.Margin = new Thickness(0, 0, 0, 12);
 
             StackPanel scOuter = new StackPanel();
 
             // Framed Spawn Citadel Banner Strip at top of card
-            Grid heroBanner = new Grid { Height = 122, ClipToBounds = true };
+            Grid heroBanner = new Grid { Height = 98, ClipToBounds = true };
             _heroBannerArtImage = new Image
             {
                 Source = ThemeResources.LoadEmbeddedBackdropByResourceName("SpawnCitadelBg.jpg"),
@@ -1186,10 +1186,10 @@ namespace WatermeloniaLauncher
             scOuter.Children.Add(heroBanner);
 
             // Body inside Hero Server Card
-            StackPanel scBody = new StackPanel { Margin = new Thickness(20, 14, 20, 18) };
+            StackPanel scBody = new StackPanel { Margin = new Thickness(18, 11, 18, 13) };
 
             // 4-Tile Metrics + Live Latency Sparkline
-            Grid metrics = new Grid { Margin = new Thickness(0, 0, 0, 12) };
+            Grid metrics = new Grid { Margin = new Thickness(0, 0, 0, 9) };
             metrics.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             metrics.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(10) });
             metrics.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -1338,8 +1338,8 @@ namespace WatermeloniaLauncher
             content.Children.Add(serverCard);
 
             // Streamlined Launch & Loadout Deck
-            Border launchCard = CreateCard(new Thickness(20, 18, 20, 18));
-            launchCard.Margin = new Thickness(0, 0, 0, 16);
+            Border launchCard = CreateCard(new Thickness(18, 14, 18, 14));
+            launchCard.Margin = new Thickness(0, 0, 0, 12);
 
             StackPanel lcStack = new StackPanel();
             Grid deckHead = new Grid { Margin = new Thickness(0, 0, 0, 12) };
@@ -1758,10 +1758,11 @@ namespace WatermeloniaLauncher
 
             StackPanel camTools = new StackPanel { Orientation = Orientation.Horizontal };
 
-            Button rotBtn = CreateSecondaryButton("↻ Rotate 90°");
-            rotBtn.Padding = new Thickness(10, 5, 10, 5);
-            rotBtn.FontSize = 11.5;
-            rotBtn.Margin = new Thickness(0, 0, 6, 0);
+            Button rotBtn = CreateSecondaryButton("↻ Rotate");
+            rotBtn.Padding = new Thickness(9, 5, 9, 5);
+            rotBtn.FontSize = 11.2;
+            rotBtn.Margin = new Thickness(0, 0, 5, 0);
+            rotBtn.ToolTip = "Orbit 3D camera 90 degrees";
             rotBtn.Click += delegate
             {
                 _worldRotationQuarter = (_worldRotationQuarter + 1) % 4;
@@ -1774,10 +1775,12 @@ namespace WatermeloniaLauncher
             };
             camTools.Children.Add(rotBtn);
 
-            Button zoomInBtn = CreateSecondaryButton("Zoom +");
-            zoomInBtn.Padding = new Thickness(9, 5, 9, 5);
-            zoomInBtn.FontSize = 11.5;
-            zoomInBtn.Margin = new Thickness(0, 0, 6, 0);
+            Button zoomInBtn = CreateSecondaryButton("+");
+            zoomInBtn.Width = 28;
+            zoomInBtn.Padding = new Thickness(0, 5, 0, 5);
+            zoomInBtn.FontSize = 12;
+            zoomInBtn.Margin = new Thickness(0, 0, 5, 0);
+            zoomInBtn.ToolTip = "Zoom in";
             zoomInBtn.Click += delegate
             {
                 _worldRadiusBlocks = Math.Max(70, _worldRadiusBlocks - 40);
@@ -1785,10 +1788,12 @@ namespace WatermeloniaLauncher
             };
             camTools.Children.Add(zoomInBtn);
 
-            Button zoomOutBtn = CreateSecondaryButton("Zoom −");
-            zoomOutBtn.Padding = new Thickness(9, 5, 9, 5);
-            zoomOutBtn.FontSize = 11.5;
-            zoomOutBtn.Margin = new Thickness(0, 0, 6, 0);
+            Button zoomOutBtn = CreateSecondaryButton("−");
+            zoomOutBtn.Width = 28;
+            zoomOutBtn.Padding = new Thickness(0, 5, 0, 5);
+            zoomOutBtn.FontSize = 12;
+            zoomOutBtn.Margin = new Thickness(0, 0, 5, 0);
+            zoomOutBtn.ToolTip = "Zoom out";
             zoomOutBtn.Click += delegate
             {
                 _worldRadiusBlocks = Math.Min(210, _worldRadiusBlocks + 40);
@@ -1796,10 +1801,11 @@ namespace WatermeloniaLauncher
             };
             camTools.Children.Add(zoomOutBtn);
 
-            Button resetSpawnBtn = CreateSecondaryButton("Spawn (0,0)");
+            Button resetSpawnBtn = CreateSecondaryButton("Spawn");
             resetSpawnBtn.Padding = new Thickness(9, 5, 9, 5);
-            resetSpawnBtn.FontSize = 11.5;
-            resetSpawnBtn.Margin = new Thickness(0, 0, 6, 0);
+            resetSpawnBtn.FontSize = 11.2;
+            resetSpawnBtn.Margin = new Thickness(0, 0, 5, 0);
+            resetSpawnBtn.ToolTip = "Recenter on Spawn Citadel (0, 0)";
             resetSpawnBtn.Click += delegate
             {
                 _worldCenterX = 0;
@@ -1809,9 +1815,10 @@ namespace WatermeloniaLauncher
             };
             camTools.Children.Add(resetSpawnBtn);
 
-            Button syncTilesBtn = CreateSecondaryButton("Sync Live");
+            Button syncTilesBtn = CreateSecondaryButton("Sync");
             syncTilesBtn.Padding = new Thickness(9, 5, 9, 5);
-            syncTilesBtn.FontSize = 11.5;
+            syncTilesBtn.FontSize = 11.2;
+            syncTilesBtn.ToolTip = "Reload live BlueMap tiles and player positions";
             syncTilesBtn.Click += delegate { RefreshWorldMapAsync(true); };
             camTools.Children.Add(syncTilesBtn);
 
@@ -1896,7 +1903,9 @@ namespace WatermeloniaLauncher
             _worldHudCoordsText = new TextBlock
             {
                 Text = "Center: (0, 121, 6) · Sovereign Citadel  |  Click any landmark or player pin to focus",
-                FontSize = 11.5
+                FontSize = 11.2,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                Margin = new Thickness(0, 0, 12, 0)
             };
             ThemeResources.BindFg(_worldHudCoordsText, "WmMuted");
             Grid.SetColumn(_worldHudCoordsText, 0);
