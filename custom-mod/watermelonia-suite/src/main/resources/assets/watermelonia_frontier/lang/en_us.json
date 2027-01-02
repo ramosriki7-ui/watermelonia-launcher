@@ -1,0 +1,21 @@
+{
+  "itemGroup.watermelonia_frontier.frontier": "Watermelonia Frontier",
+
+  "block.watermelonia_frontier.sovereign_melon_geode": "Sovereign Melon Geode",
+  "block.watermelonia_frontier.rift_beacon": "Rift Beacon",
+  "block.watermelonia_frontier.glow_seed_lantern": "Glow-Seed Lantern",
+  "block.watermelonia_frontier.weather_vane_station": "Weather Vane Station",
+
+  "item.watermelonia_frontier.seed_forged_keycard": "Seed-Forged Keycard",
+  "item.watermelonia_frontier.seed_forged_keycard.tooltip": "Unlocks sealed frontier bunker vaults and dungeon caches.",
+  "item.watermelonia_frontier.rind_titan_trophy": "Rind Titan Trophy",
+  "item.watermelonia_frontier.rind_titan_trophy.tooltip": "Proof of the Rind Titan's defeat; resonates near Rift Beacons.",
+  "item.watermelonia_frontier.sovereign_weaver_core": "Sovereign Weaver Core",
+  "item.watermelonia_frontier.sovereign_weaver_core.tooltip": "Crystallized heart of the Sovereign Seed-Weaver.",
+  "item.watermelonia_frontier.ancient_juice_chalice": "Ancient Juice Chalice",
+  "item.watermelonia_frontier.ancient_juice_chalice.tooltip": "A ceremonial Terralith shrine relic brimming with primal nectar.",
+  "item.watermelonia_frontier.juice_grapple_hook": "Juice-Powered Grapple Hook",
+  "item.watermelonia_frontier.juice_grapple_hook.tooltip": "Pressurized vine-tether rig built for deep geode caverns.",
+  "item.watermelonia_frontier.compass_first_vine": "Compass of the First Vine",
+  "item.watermelonia_frontier.compass_first_vine.tooltip": "Points toward ancient Melon Groves, ruins, and buried vaults."
+}

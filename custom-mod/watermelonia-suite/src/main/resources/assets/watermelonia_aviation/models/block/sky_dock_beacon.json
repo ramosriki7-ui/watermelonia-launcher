@@ -1,0 +1,139 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "watermelonia_aviation:block/sky_dock_beacon",
+    "beacon": "watermelonia_aviation:block/sky_dock_beacon",
+    "cleat": "watermelonia_aviation:block/mooring_cleat",
+    "hull": "watermelonia_aviation:block/rind_hull_plating"
+  },
+  "elements": [
+    {
+      "name": "mooring_foot",
+      "from": [0, 0, 0],
+      "to": [16, 2.5, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 3], "texture": "#cleat", "cullface": "north" },
+        "east":  { "uv": [0, 0, 16, 3], "texture": "#cleat", "cullface": "east" },
+        "south": { "uv": [0, 0, 16, 3], "texture": "#cleat", "cullface": "south" },
+        "west":  { "uv": [0, 0, 16, 3], "texture": "#cleat", "cullface": "west" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#cleat" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#cleat", "cullface": "down" }
+      }
+    },
+    {
+      "name": "mooring_step",
+      "from": [2, 2.5, 2],
+      "to": [14, 5, 14],
+      "faces": {
+        "north": { "uv": [2, 0, 14, 3], "texture": "#hull" },
+        "east":  { "uv": [2, 0, 14, 3], "texture": "#hull" },
+        "south": { "uv": [2, 0, 14, 3], "texture": "#hull" },
+        "west":  { "uv": [2, 0, 14, 3], "texture": "#hull" },
+        "up":    { "uv": [2, 2, 14, 14], "texture": "#cleat" }
+      }
+    },
+    {
+      "name": "emitter_collar",
+      "from": [4, 5, 4],
+      "to": [12, 6.2, 12],
+      "faces": {
+        "north": { "uv": [4, 1, 12, 2], "texture": "#hull" },
+        "east":  { "uv": [4, 1, 12, 2], "texture": "#hull" },
+        "south": { "uv": [4, 1, 12, 2], "texture": "#hull" },
+        "west":  { "uv": [4, 1, 12, 2], "texture": "#hull" },
+        "up":    { "uv": [4, 4, 12, 12], "texture": "#cleat" }
+      }
+    },
+    {
+      "name": "crystal_pedestal",
+      "from": [5.5, 6.2, 5.5],
+      "to": [10.5, 7.2, 10.5],
+      "faces": {
+        "north": { "uv": [2, 2, 14, 4], "texture": "#beacon", "shade": false },
+        "east":  { "uv": [2, 2, 14, 4], "texture": "#beacon", "shade": false },
+        "south": { "uv": [2, 2, 14, 4], "texture": "#beacon", "shade": false },
+        "west":  { "uv": [2, 2, 14, 4], "texture": "#beacon", "shade": false },
+        "up":    { "uv": [2, 2, 14, 14], "texture": "#beacon", "shade": false }
+      }
+    },
+    {
+      "name": "beacon_crystal",
+      "from": [5.7, 7.2, 5.7],
+      "to": [10.3, 14.0, 10.3],
+      "rotation": { "origin": [8, 10.6, 8], "axis": "y", "angle": 45 },
+      "faces": {
+        "north": { "uv": [3, 3, 13, 13], "texture": "#beacon", "shade": false },
+        "east":  { "uv": [3, 3, 13, 13], "texture": "#beacon", "shade": false },
+        "south": { "uv": [3, 3, 13, 13], "texture": "#beacon", "shade": false },
+        "west":  { "uv": [3, 3, 13, 13], "texture": "#beacon", "shade": false },
+        "up":    { "uv": [4, 4, 12, 12], "texture": "#beacon", "shade": false },
+        "down":  { "uv": [4, 4, 12, 12], "texture": "#beacon", "shade": false }
+      }
+    },
+    {
+      "name": "crystal_apex",
+      "from": [6.6, 14.0, 6.6],
+      "to": [9.4, 15.8, 9.4],
+      "rotation": { "origin": [8, 14.9, 8], "axis": "y", "angle": 45 },
+      "faces": {
+        "north": { "uv": [4, 4, 12, 12], "texture": "#beacon", "shade": false },
+        "east":  { "uv": [4, 4, 12, 12], "texture": "#beacon", "shade": false },
+        "south": { "uv": [4, 4, 12, 12], "texture": "#beacon", "shade": false },
+        "west":  { "uv": [4, 4, 12, 12], "texture": "#beacon", "shade": false },
+        "up":    { "uv": [5, 5, 11, 11], "texture": "#beacon", "shade": false }
+      }
+    },
+    {
+      "name": "guide_fin_north",
+      "from": [7.2, 5, 3.2],
+      "to": [8.8, 12.5, 4.6],
+      "rotation": { "origin": [8, 5, 3.9], "axis": "x", "angle": -22.5 },
+      "faces": {
+        "north": { "uv": [1, 2, 3, 14], "texture": "#hull" },
+        "east":  { "uv": [2, 2, 4, 14], "texture": "#hull" },
+        "south": { "uv": [1, 2, 3, 14], "texture": "#hull" },
+        "west":  { "uv": [2, 2, 4, 14], "texture": "#hull" },
+        "up":    { "uv": [3, 3, 5, 5], "texture": "#cleat" }
+      }
+    },
+    {
+      "name": "guide_fin_south",
+      "from": [7.2, 5, 11.4],
+      "to": [8.8, 12.5, 12.8],
+      "rotation": { "origin": [8, 5, 12.1], "axis": "x", "angle": 22.5 },
+      "faces": {
+        "north": { "uv": [1, 2, 3, 14], "texture": "#hull" },
+        "east":  { "uv": [2, 2, 4, 14], "texture": "#hull" },
+        "south": { "uv": [1, 2, 3, 14], "texture": "#hull" },
+        "west":  { "uv": [2, 2, 4, 14], "texture": "#hull" },
+        "up":    { "uv": [3, 3, 5, 5], "texture": "#cleat" }
+      }
+    },
+    {
+      "name": "guide_fin_west",
+      "from": [3.2, 5, 7.2],
+      "to": [4.6, 12.5, 8.8],
+      "rotation": { "origin": [3.9, 5, 8], "axis": "z", "angle": 22.5 },
+      "faces": {
+        "north": { "uv": [2, 2, 4, 14], "texture": "#hull" },
+        "east":  { "uv": [1, 2, 3, 14], "texture": "#hull" },
+        "south": { "uv": [2, 2, 4, 14], "texture": "#hull" },
+        "west":  { "uv": [1, 2, 3, 14], "texture": "#hull" },
+        "up":    { "uv": [3, 3, 5, 5], "texture": "#cleat" }
+      }
+    },
+    {
+      "name": "guide_fin_east",
+      "from": [11.4, 5, 7.2],
+      "to": [12.8, 12.5, 8.8],
+      "rotation": { "origin": [12.1, 5, 8], "axis": "z", "angle": -22.5 },
+      "faces": {
+        "north": { "uv": [2, 2, 4, 14], "texture": "#hull" },
+        "east":  { "uv": [1, 2, 3, 14], "texture": "#hull" },
+        "south": { "uv": [2, 2, 4, 14], "texture": "#hull" },
+        "west":  { "uv": [1, 2, 3, 14], "texture": "#hull" },
+        "up":    { "uv": [3, 3, 5, 5], "texture": "#cleat" }
+      }
+    }
+  ]
+}

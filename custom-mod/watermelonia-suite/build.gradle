@@ -1,0 +1,98 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+    archivesName = 'watermelonia-suite'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        watermelonia {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_machines {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_aviation {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_agriculture {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_defense {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_arsenal {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_logistics {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_industry {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_frontier {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_citadel {
+            sourceSet(sourceSets.main)
+        }
+        watermelonia_warfront {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly files('libs/Jade-1.21.1-NeoForge-15.10.6.jar')
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "STS",
+    "ASA"
+  ],
+  "key": {
+    "A": {
+      "item": "watermelonia_machines:melon_alloy_ingot"
+    },
+    "S": {
+      "item": "watermelonia_machines:seed_circuit"
+    },
+    "T": {
+      "item": "watermelonia_warfront:alloy_territory_core"
+    }
+  },
+  "result": {
+    "id": "watermelonia_warfront:seedforged_territory_core",
+    "count": 1
+  }
+}

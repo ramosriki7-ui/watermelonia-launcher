@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "watermelonia_machines:rind_plate"
+    },
+    {
+      "item": "watermelonia_machines:rind_plate"
+    }
+  ],
+  "result": {
+    "id": "watermelonia_warfront:rind_breach_charge",
+    "count": 1
+  }
+}

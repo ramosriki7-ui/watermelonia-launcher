@@ -1,0 +1,223 @@
+{
+  "credit": "Watermelonia 3D Model",
+  "gui_light": "side",
+  "textures": {
+    "rind": "minecraft:block/melon_side",
+    "dark": "minecraft:block/polished_deepslate",
+    "metal": "minecraft:block/iron_block",
+    "core": "minecraft:block/redstone_block",
+    "gold": "minecraft:block/gold_block",
+    "netherite": "minecraft:block/netherite_block",
+    "particle": "minecraft:block/melon_side"
+  },
+  "elements": [
+    {
+      "name": "waist_belt",
+      "from": [3.5, 11.5, 5.3],
+      "to": [12.5, 13.6, 10.7],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 4], "texture": "#netherite"},
+        "east": {"uv": [0, 0, 11, 4], "texture": "#netherite"},
+        "south": {"uv": [0, 0, 16, 4], "texture": "#netherite"},
+        "west": {"uv": [0, 0, 11, 4], "texture": "#netherite"},
+        "up": {"uv": [0, 0, 16, 11], "texture": "#dark"},
+        "down": {"uv": [0, 0, 16, 11], "texture": "#dark"}
+      }
+    },
+    {
+      "name": "belt_buckle_gold",
+      "from": [6.8, 11.6, 4.8],
+      "to": [9.2, 13.5, 5.5],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#gold"},
+        "east": {"uv": [0, 0, 2, 4], "texture": "#gold"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#gold"},
+        "west": {"uv": [0, 0, 2, 4], "texture": "#gold"},
+        "up": {"uv": [0, 0, 5, 2], "texture": "#gold"},
+        "down": {"uv": [0, 0, 5, 2], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "pelvis_guard",
+      "from": [4, 9.2, 5.5],
+      "to": [12, 11.6, 10.5],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 5], "texture": "#dark"},
+        "east": {"uv": [0, 0, 10, 5], "texture": "#dark"},
+        "south": {"uv": [0, 0, 16, 5], "texture": "#dark"},
+        "west": {"uv": [0, 0, 10, 5], "texture": "#dark"},
+        "up": {"uv": [0, 0, 16, 10], "texture": "#dark"},
+        "down": {"uv": [0, 0, 16, 10], "texture": "#dark"}
+      }
+    },
+    {
+      "name": "codpiece_front",
+      "from": [6.8, 8.4, 4.9],
+      "to": [9.2, 11.2, 5.6],
+      "faces": {
+        "north": {"uv": [0, 0, 5, 6], "texture": "#metal"},
+        "east": {"uv": [0, 0, 2, 6], "texture": "#dark"},
+        "south": {"uv": [0, 0, 5, 6], "texture": "#dark"},
+        "west": {"uv": [0, 0, 2, 6], "texture": "#dark"},
+        "up": {"uv": [0, 0, 5, 2], "texture": "#metal"},
+        "down": {"uv": [0, 0, 5, 2], "texture": "#dark"}
+      }
+    },
+    {
+      "name": "thigh_left",
+      "from": [3.7, 4.8, 5.7],
+      "to": [7.6, 9.4, 10.3],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#rind"},
+        "east": {"uv": [0, 0, 9, 9], "texture": "#dark"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#rind"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#rind"},
+        "up": {"uv": [0, 0, 8, 9], "texture": "#dark"},
+        "down": {"uv": [0, 0, 8, 9], "texture": "#dark"}
+      }
+    },
+    {
+      "name": "thigh_right",
+      "from": [8.4, 4.8, 5.7],
+      "to": [12.3, 9.4, 10.3],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#rind"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#rind"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#rind"},
+        "west": {"uv": [0, 0, 9, 9], "texture": "#dark"},
+        "up": {"uv": [0, 0, 8, 9], "texture": "#dark"},
+        "down": {"uv": [0, 0, 8, 9], "texture": "#dark"}
+      }
+    },
+    {
+      "name": "knee_guard_left",
+      "from": [4.2, 3.6, 4.9],
+      "to": [7.1, 6.2, 5.9],
+      "faces": {
+        "north": {"uv": [0, 0, 6, 5], "texture": "#metal"},
+        "east": {"uv": [0, 0, 2, 5], "texture": "#netherite"},
+        "south": {"uv": [0, 0, 6, 5], "texture": "#dark"},
+        "west": {"uv": [0, 0, 2, 5], "texture": "#netherite"},
+        "up": {"uv": [0, 0, 6, 2], "texture": "#gold"},
+        "down": {"uv": [0, 0, 6, 2], "texture": "#netherite"}
+      }
+    },
+    {
+      "name": "knee_guard_right",
+      "from": [8.9, 3.6, 4.9],
+      "to": [11.8, 6.2, 5.9],
+      "faces": {
+        "north": {"uv": [0, 0, 6, 5], "texture": "#metal"},
+        "east": {"uv": [0, 0, 2, 5], "texture": "#netherite"},
+        "south": {"uv": [0, 0, 6, 5], "texture": "#dark"},
+        "west": {"uv": [0, 0, 2, 5], "texture": "#netherite"},
+        "up": {"uv": [0, 0, 6, 2], "texture": "#gold"},
+        "down": {"uv": [0, 0, 6, 2], "texture": "#netherite"}
+      }
+    },
+    {
+      "name": "shin_left",
+      "from": [3.9, 1.4, 5.9],
+      "to": [7.4, 4.8, 10.1],
+      "faces": {
+        "north": {"uv": [0, 0, 7, 7], "texture": "#dark"},
+        "east": {"uv": [0, 0, 8, 7], "texture": "#dark"},
+        "south": {"uv": [0, 0, 7, 7], "texture": "#dark"},
+        "west": {"uv": [0, 0, 8, 7], "texture": "#dark"},
+        "up": {"uv": [0, 0, 7, 8], "texture": "#dark"},
+        "down": {"uv": [0, 0, 7, 8], "texture": "#netherite"}
+      }
+    },
+    {
+      "name": "shin_right",
+      "from": [8.6, 1.4, 5.9],
+      "to": [12.1, 4.8, 10.1],
+      "faces": {
+        "north": {"uv": [0, 0, 7, 7], "texture": "#dark"},
+        "east": {"uv": [0, 0, 8, 7], "texture": "#dark"},
+        "south": {"uv": [0, 0, 7, 7], "texture": "#dark"},
+        "west": {"uv": [0, 0, 8, 7], "texture": "#dark"},
+        "up": {"uv": [0, 0, 7, 8], "texture": "#dark"},
+        "down": {"uv": [0, 0, 7, 8], "texture": "#netherite"}
+      }
+    },
+    {
+      "name": "pouch_left",
+      "from": [2.6, 6.6, 6.6],
+      "to": [3.8, 9.6, 9.4],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 6], "texture": "#netherite"},
+        "east": {"uv": [0, 0, 6, 6], "texture": "#dark"},
+        "south": {"uv": [0, 0, 3, 6], "texture": "#netherite"},
+        "west": {"uv": [0, 0, 6, 6], "texture": "#netherite"},
+        "up": {"uv": [0, 0, 3, 6], "texture": "#gold"},
+        "down": {"uv": [0, 0, 3, 6], "texture": "#netherite"}
+      }
+    },
+    {
+      "name": "pouch_right",
+      "from": [12.2, 6.6, 6.6],
+      "to": [13.4, 9.6, 9.4],
+      "faces": {
+        "north": {"uv": [0, 0, 3, 6], "texture": "#netherite"},
+        "east": {"uv": [0, 0, 6, 6], "texture": "#netherite"},
+        "south": {"uv": [0, 0, 3, 6], "texture": "#netherite"},
+        "west": {"uv": [0, 0, 6, 6], "texture": "#dark"},
+        "up": {"uv": [0, 0, 3, 6], "texture": "#gold"},
+        "down": {"uv": [0, 0, 3, 6], "texture": "#netherite"}
+      }
+    },
+    {
+      "name": "belt_indicator_rear",
+      "from": [6.8, 12.1, 10.6],
+      "to": [9.2, 13, 11],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#core"},
+        "east": {"uv": [0, 0, 1, 2], "texture": "#core"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#core"},
+        "west": {"uv": [0, 0, 1, 2], "texture": "#core"},
+        "up": {"uv": [0, 0, 5, 1], "texture": "#core"},
+        "down": {"uv": [0, 0, 5, 1], "texture": "#core"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [10, 0, 0],
+      "translation": [0, 2, 0.5],
+      "scale": [0.45, 0.45, 0.45]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [10, 0, 0],
+      "translation": [0, 2, 0.5],
+      "scale": [0.45, 0.45, 0.45]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, -145, 0],
+      "translation": [1.5, 2.2, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 145, 0],
+      "translation": [-1.5, 2.2, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "ground": {
+      "translation": [0, 2, 0],
+      "scale": [0.48, 0.48, 0.48]
+    },
+    "gui": {
+      "rotation": [20, 145, 0],
+      "translation": [0, -0.3, 0],
+      "scale": [0.85, 0.85, 0.85]
+    },
+    "head": {
+      "translation": [0, 6, 0],
+      "scale": [0.7, 0.7, 0.7]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "scale": [0.82, 0.82, 0.82]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": { "all": "watermelonia:block/alloy_bunker_wall" }
+}

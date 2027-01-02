@@ -1,0 +1,23 @@
+{
+  "itemGroup.watermelonia_citadel.citadel": "Watermelonia Citadel",
+
+  "block.watermelonia_citadel.sovereign_town_banner": "Sovereign Town Banner",
+  "block.watermelonia_citadel.rind_vending_kiosk": "Rind Vending Kiosk",
+  "block.watermelonia_citadel.rind_cask_distiller": "Rind Cask Distiller",
+  "block.watermelonia_citadel.tailor_rind_loom": "Tailor Rind Loom",
+  "block.watermelonia_citadel.hall_trophy_plaque": "Hall Trophy Plaque",
+  "block.watermelonia_citadel.grand_prix_gate": "Grand Prix Gate",
+
+  "tooltip.watermelonia_citadel.rind_vending_kiosk": "Right-click with 1x Emerald to vend 2x Juice Cell (or empty-hand click to toggle 4x Golden Carrot rations).",
+
+  "item.watermelonia_citadel.squad_radio": "Squad Radio",
+  "item.watermelonia_citadel.squad_radio.tooltip": "Encrypted short-range squad comms unit tuned for Simple Voice Chat.",
+  "item.watermelonia_citadel.juice_energy_fizz": "Juice Energy Fizz",
+  "item.watermelonia_citadel.juice_energy_fizz.tooltip": "Carbonated melon-volt brew: grants Speed II & Haste II for 30s.",
+  "item.watermelonia_citadel.seed_forged_omnipouch": "Seed-Forged Omnipouch",
+  "item.watermelonia_citadel.seed_forged_omnipouch.tooltip": "High-capacity satchel linking field loot directly to AE2 networks.",
+  "item.watermelonia_citadel.watermelonia_field_guide": "Watermelonia Field Guide",
+  "item.watermelonia_citadel.watermelonia_field_guide.tooltip": "Illustrated citadel handbook covering towns, brews, and progression.",
+  "item.watermelonia_citadel.sovereign_firework_rocket": "Sovereign Firework Rocket",
+  "item.watermelonia_citadel.sovereign_firework_rocket.tooltip": "Ceremonial crimson-and-emerald festival rocket for town celebrations."
+}

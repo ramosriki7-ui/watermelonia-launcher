@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "watermelonia_agriculture:block/growth_accelerator_block"
+  }
+}

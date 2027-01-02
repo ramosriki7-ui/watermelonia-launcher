@@ -6,7 +6,7 @@ Your Partner Center identity is cryptographically verified (`PFN: Jinngapp.Water
 
 ## 1. Ready-to-Upload Package (`Packages` Page)
 Drag and drop this file directly into **Partner Center → Packages**:
-- **`c:\Users\Gaap\Desktop\Minecraft Admin\launcher\publish\WatermeloniaLauncher.msix`**
+- **`C:\Users\Gaap\Projects\minecraft-watermelonia\launcher\publish\WatermeloniaLauncher.msix`**
 
 *(Do **not** self-sign it—Partner Center automatically signs it with Microsoft's trusted root certificate upon certification.)*
 

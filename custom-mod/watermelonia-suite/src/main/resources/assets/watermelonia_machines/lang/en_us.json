@@ -1,0 +1,26 @@
+{
+  "itemGroup.watermelonia_machines.machines": "Watermelonia Machines",
+
+  "item.watermelonia_machines.rind_plate": "Rind Plate",
+  "item.watermelonia_machines.melon_alloy_ingot": "Melon Alloy Ingot",
+  "item.watermelonia_machines.juice_cell": "Juice Cell",
+  "item.watermelonia_machines.seed_circuit": "Seed Circuit",
+
+  "item.watermelonia_machines.tier_rind_upgrade": "Rind Tier Upgrade",
+  "item.watermelonia_machines.tier_alloy_upgrade": "Alloy Tier Upgrade",
+  "item.watermelonia_machines.tier_seed_forged_upgrade": "Seed-Forged Tier Upgrade",
+  "item.watermelonia_machines.tier_sovereign_upgrade": "Sovereign Tier Upgrade",
+
+  "block.watermelonia_machines.bio_melon_generator": "Bio-Melon Generator",
+  "block.watermelonia_machines.melon_juicer": "Melon Juicer",
+  "block.watermelonia_machines.rind_smelter": "Rind Smelter",
+  "block.watermelonia_machines.hydro_rind_infuser": "Hydro-Rind Infuser",
+  "block.watermelonia_machines.seed_synthesizer": "Seed Synthesizer",
+  "block.watermelonia_machines.pressurized_juice_pipe": "Pressurized Juice Pipe",
+  "block.watermelonia_machines.auto_harvester": "Auto-Harvester",
+  "block.watermelonia_machines.juice_battery_cube": "Juice Battery Cube",
+
+  "tooltip.watermelonia_machines.bio_melon_generator": "Generates 40 FE/t passive, 320 FE/t fueled (right-click with Melon Slice or Melon Essence). Pushes FE to adjacent cables & motors.",
+  "tooltip.watermelonia_machines.melon_juicer": "Hand-presses 2x Melon Slices -> 1x Melon Essence, or 1x Melon -> 5x Melon Essence on right-click.",
+  "tooltip.watermelonia_machines.auto_harvester": "Harvests & replants mature crops in a 5x5 area every 2s, outputting into adjacent chests/barrels."
+}

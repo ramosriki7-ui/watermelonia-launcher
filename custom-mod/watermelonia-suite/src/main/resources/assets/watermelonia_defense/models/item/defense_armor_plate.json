@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "watermelonia_defense:item/defense_armor_plate" } }

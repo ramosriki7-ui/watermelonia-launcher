@@ -1,0 +1,1 @@
+{ "parent": "minecraft:block/cube_all", "textures": { "all": "watermelonia_defense:block/bunker_blast_plate" } }

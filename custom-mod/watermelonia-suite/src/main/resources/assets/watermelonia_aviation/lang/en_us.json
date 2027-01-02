@@ -1,0 +1,15 @@
+{
+  "itemGroup.watermelonia_aviation.aviation": "Watermelonia Aviation",
+
+  "block.watermelonia_aviation.sky_dock_beacon": "Sky-Dock Beacon",
+  "block.watermelonia_aviation.rind_hull_plating": "Rind Hull Plating",
+  "block.watermelonia_aviation.mooring_cleat": "Mooring Cleat",
+  "block.watermelonia_aviation.altitude_thruster": "Altitude Thruster",
+
+  "tooltip.watermelonia_aviation.sky_dock_beacon": "Projects a 10-block wide, 18-block tall Slow Falling cushion above the pad for safe airship & jet dismounts.",
+
+  "item.watermelonia_aviation.melon_propeller": "Melon Propeller",
+  "item.watermelonia_aviation.aero_fuel_canister": "Aero Fuel Canister",
+  "item.watermelonia_aviation.sky_chart": "Sky Chart",
+  "item.watermelonia_aviation.sky_chart.tooltip": "Charted wind corridors & Sky-Dock coordinates across Watermelonia."
+}

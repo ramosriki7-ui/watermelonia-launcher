@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "watermelonia_frontier:block/weather_vane_station"
+    }
+  }
+}

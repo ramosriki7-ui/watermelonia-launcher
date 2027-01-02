@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [{ "condition": "minecraft:survives_explosion" }],
+      "entries": [{ "type": "minecraft:item", "name": "watermelonia_citadel:hall_trophy_plaque" }],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "watermelonia_citadel:blocks/hall_trophy_plaque"
+}

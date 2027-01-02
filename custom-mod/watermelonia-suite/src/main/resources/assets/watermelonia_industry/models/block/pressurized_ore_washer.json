@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "watermelonia_industry:block/pressurized_ore_washer"
+  }
+}

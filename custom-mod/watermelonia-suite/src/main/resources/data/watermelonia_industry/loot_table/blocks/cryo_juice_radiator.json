@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "watermelonia_industry:cryo_juice_radiator"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "watermelonia_industry:blocks/cryo_juice_radiator"
+}

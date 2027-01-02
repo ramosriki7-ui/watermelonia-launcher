@@ -1,0 +1,15 @@
+{
+  "itemGroup.watermelonia.armory": "Watermelonia Armory",
+  "block.watermelonia.reinforced_rind_wall": "Reinforced Rind Wall",
+  "block.watermelonia.alloy_bunker_wall": "Alloy Bunker Wall",
+  "block.watermelonia.auto_repair_beacon": "Auto-Repair Beacon",
+  "block.watermelonia.seed_turret": "Seed Turret",
+  "item.watermelonia.rind_armor_helmet": "Rind Armor Helmet",
+  "item.watermelonia.rind_armor_chestplate": "Rind Armor Chestplate",
+  "item.watermelonia.rind_armor_leggings": "Rind Armor Leggings",
+  "item.watermelonia.rind_armor_boots": "Rind Armor Boots",
+  "item.watermelonia.supply_drop_flare": "Supply Drop Flare",
+  "item.watermelonia.quest_codex": "Watermelonia Quest Codex",
+  "key.categories.watermelonia": "Watermelonia",
+  "key.watermelonia.open_quest_codex": "Open Watermelonia Quest Codex"
+}

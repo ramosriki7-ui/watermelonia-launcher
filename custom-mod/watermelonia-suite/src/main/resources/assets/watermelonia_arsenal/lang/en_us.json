@@ -1,0 +1,16 @@
+{
+  "itemGroup.watermelonia_arsenal.arsenal": "Watermelonia Arsenal",
+
+  "block.watermelonia_arsenal.bounty_board": "Bounty Board",
+  "block.watermelonia_arsenal.arena_rind_totem": "Arena Rind Totem",
+  "block.watermelonia_arsenal.arcane_breacher_charge": "Arcane Breacher Charge",
+
+  "item.watermelonia_arsenal.seed_forged_ap_rounds": "Seed-Forged AP Rounds",
+  "item.watermelonia_arsenal.juice_thermal_scope": "Juice Thermal Scope",
+  "item.watermelonia_arsenal.sovereign_juice_grimoire": "Sovereign Juice Grimoire",
+  "item.watermelonia_arsenal.rind_runestone": "Rind Runestone",
+  "item.watermelonia_arsenal.adrenaline_injector": "Adrenaline Injector",
+  "item.watermelonia_arsenal.adrenaline_injector.tooltip": "Injects combat stims: instant heal + brief Regeneration II (5s cooldown).",
+  "item.watermelonia_arsenal.cluster_seed_grenade": "Cluster Seed Grenade",
+  "item.watermelonia_arsenal.sovereign_dog_tag": "Sovereign Dog Tag"
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "watermelonia_frontier:block/glow_seed_lantern"
+  }
+}

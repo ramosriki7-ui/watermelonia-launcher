@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DSD",
+    "STS",
+    "DSD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "S": {
+      "item": "watermelonia_machines:seed_circuit"
+    },
+    "T": {
+      "item": "watermelonia_warfront:seedforged_territory_core"
+    }
+  },
+  "result": {
+    "id": "watermelonia_warfront:sovereign_territory_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [{ "condition": "minecraft:survives_explosion" }],
+      "entries": [{ "type": "minecraft:item", "name": "watermelonia_citadel:rind_cask_distiller" }],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "watermelonia_citadel:blocks/rind_cask_distiller"
+}

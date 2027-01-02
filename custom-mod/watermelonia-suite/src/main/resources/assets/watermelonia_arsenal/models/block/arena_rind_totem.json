@@ -1,0 +1,1 @@
+{ "parent": "minecraft:block/cube_all", "textures": { "all": "watermelonia_arsenal:block/arena_rind_totem" } }

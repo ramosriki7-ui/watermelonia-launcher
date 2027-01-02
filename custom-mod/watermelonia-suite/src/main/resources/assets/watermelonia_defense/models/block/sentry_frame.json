@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "watermelonia_defense:block/sentry_frame",
+    "frame": "watermelonia_defense:block/sentry_frame",
+    "plate": "watermelonia_defense:block/bunker_blast_plate"
+  },
+  "elements": [
+    {
+      "name": "base_plinth",
+      "from": [0, 0, 0],
+      "to": [16, 2, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 2], "texture": "#plate", "cullface": "north" },
+        "east":  { "uv": [0, 0, 16, 2], "texture": "#plate", "cullface": "east" },
+        "south": { "uv": [0, 0, 16, 2], "texture": "#plate", "cullface": "south" },
+        "west":  { "uv": [0, 0, 16, 2], "texture": "#plate", "cullface": "west" },
+        "up":    { "uv": [1, 1, 15, 15], "texture": "#plate" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#plate", "cullface": "down" }
+      }
+    },
+    {
+      "name": "lower_rail_collar",
+      "from": [2.2, 2, 2.2],
+      "to": [13.8, 3.5, 13.8],
+      "faces": {
+        "north": { "uv": [2, 4, 14, 6], "texture": "#plate" },
+        "east":  { "uv": [2, 4, 14, 6], "texture": "#plate" },
+        "south": { "uv": [2, 4, 14, 6], "texture": "#plate" },
+        "west":  { "uv": [2, 4, 14, 6], "texture": "#plate" },
+        "up":    { "uv": [2, 2, 14, 14], "texture": "#frame" }
+      }
+    },
+    {
+      "name": "recessed_optic_core",
+      "from": [3, 3.5, 3],
+      "to": [13, 12.5, 13],
+      "faces": {
+        "north": { "uv": [4, 4, 12, 12], "texture": "#frame", "shade": false },
+        "east":  { "uv": [4, 4, 12, 12], "texture": "#frame", "shade": false },
+        "south": { "uv": [4, 4, 12, 12], "texture": "#frame", "shade": false },
+        "west":  { "uv": [4, 4, 12, 12], "texture": "#frame", "shade": false }
+      }
+    },
+    {
+      "name": "upper_armor_collar",
+      "from": [1.2, 12.5, 1.2],
+      "to": [14.8, 14, 14.8],
+      "faces": {
+        "north": { "uv": [1, 1, 15, 3], "texture": "#plate" },
+        "east":  { "uv": [1, 1, 15, 3], "texture": "#plate" },
+        "south": { "uv": [1, 1, 15, 3], "texture": "#plate" },
+        "west":  { "uv": [1, 1, 15, 3], "texture": "#plate" },
+        "up":    { "uv": [1, 1, 15, 15], "texture": "#plate" },
+        "down":  { "uv": [1, 1, 15, 15], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "top_turret_mount_ring",
+      "from": [2.6, 14, 2.6],
+      "to": [13.4, 16, 13.4],
+      "faces": {
+        "north": { "uv": [3, 1, 13, 3], "texture": "#frame" },
+        "east":  { "uv": [3, 1, 13, 3], "texture": "#frame" },
+        "south": { "uv": [3, 1, 13, 3], "texture": "#frame" },
+        "west":  { "uv": [3, 1, 13, 3], "texture": "#frame" },
+        "up":    { "uv": [1, 1, 15, 15], "texture": "#frame", "cullface": "up" }
+      }
+    },
+    {
+      "name": "chamfer_plate_nw",
+      "from": [0.7, 3.5, 1.6],
+      "to": [3.7, 12.5, 2.8],
+      "rotation": { "origin": [2.2, 8, 2.2], "axis": "y", "angle": -45 },
+      "faces": {
+        "north": { "uv": [4, 3, 12, 13], "texture": "#plate" },
+        "east":  { "uv": [1, 3, 2, 13], "texture": "#plate" },
+        "south": { "uv": [4, 3, 12, 13], "texture": "#plate" },
+        "west":  { "uv": [14, 3, 15, 13], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "chamfer_plate_ne",
+      "from": [12.3, 3.5, 1.6],
+      "to": [15.3, 12.5, 2.8],
+      "rotation": { "origin": [13.8, 8, 2.2], "axis": "y", "angle": 45 },
+      "faces": {
+        "north": { "uv": [4, 3, 12, 13], "texture": "#plate" },
+        "east":  { "uv": [1, 3, 2, 13], "texture": "#plate" },
+        "south": { "uv": [4, 3, 12, 13], "texture": "#plate" },
+        "west":  { "uv": [14, 3, 15, 13], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "chamfer_plate_sw",
+      "from": [0.7, 3.5, 13.2],
+      "to": [3.7, 12.5, 14.4],
+      "rotation": { "origin": [2.2, 8, 13.8], "axis": "y", "angle": 45 },
+      "faces": {
+        "north": { "uv": [4, 3, 12, 13], "texture": "#plate" },
+        "east":  { "uv": [1, 3, 2, 13], "texture": "#plate" },
+        "south": { "uv": [4, 3, 12, 13], "texture": "#plate" },
+        "west":  { "uv": [14, 3, 15, 13], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "chamfer_plate_se",
+      "from": [12.3, 3.5, 13.2],
+      "to": [15.3, 12.5, 14.4],
+      "rotation": { "origin": [13.8, 8, 13.8], "axis": "y", "angle": -45 },
+      "faces": {
+        "north": { "uv": [4, 3, 12, 13], "texture": "#plate" },
+        "east":  { "uv": [1, 3, 2, 13], "texture": "#plate" },
+        "south": { "uv": [4, 3, 12, 13], "texture": "#plate" },
+        "west":  { "uv": [14, 3, 15, 13], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "base_bolt_nw",
+      "from": [0.5, 2, 0.5],
+      "to": [2.0, 3.0, 2.0],
+      "faces": {
+        "north": { "uv": [1, 1, 3, 2], "texture": "#plate" },
+        "east":  { "uv": [1, 1, 3, 2], "texture": "#plate" },
+        "south": { "uv": [1, 1, 3, 2], "texture": "#plate" },
+        "west":  { "uv": [1, 1, 3, 2], "texture": "#plate" },
+        "up":    { "uv": [1, 1, 3, 3], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "base_bolt_ne",
+      "from": [14.0, 2, 0.5],
+      "to": [15.5, 3.0, 2.0],
+      "faces": {
+        "north": { "uv": [13, 1, 15, 2], "texture": "#plate" },
+        "east":  { "uv": [13, 1, 15, 2], "texture": "#plate" },
+        "south": { "uv": [13, 1, 15, 2], "texture": "#plate" },
+        "west":  { "uv": [13, 1, 15, 2], "texture": "#plate" },
+        "up":    { "uv": [13, 1, 15, 3], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "base_bolt_sw",
+      "from": [0.5, 2, 14.0],
+      "to": [2.0, 3.0, 15.5],
+      "faces": {
+        "north": { "uv": [1, 13, 3, 14], "texture": "#plate" },
+        "east":  { "uv": [1, 13, 3, 14], "texture": "#plate" },
+        "south": { "uv": [1, 13, 3, 14], "texture": "#plate" },
+        "west":  { "uv": [1, 13, 3, 14], "texture": "#plate" },
+        "up":    { "uv": [1, 13, 3, 15], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "base_bolt_se",
+      "from": [14.0, 2, 14.0],
+      "to": [15.5, 3.0, 15.5],
+      "faces": {
+        "north": { "uv": [13, 13, 15, 14], "texture": "#plate" },
+        "east":  { "uv": [13, 13, 15, 14], "texture": "#plate" },
+        "south": { "uv": [13, 13, 15, 14], "texture": "#plate" },
+        "west":  { "uv": [13, 13, 15, 14], "texture": "#plate" },
+        "up":    { "uv": [13, 13, 15, 15], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "top_bolt_nw",
+      "from": [1.3, 14, 1.3],
+      "to": [2.4, 14.8, 2.4],
+      "faces": {
+        "north": { "uv": [1, 1, 3, 2], "texture": "#plate" },
+        "east":  { "uv": [1, 1, 3, 2], "texture": "#plate" },
+        "south": { "uv": [1, 1, 3, 2], "texture": "#plate" },
+        "west":  { "uv": [1, 1, 3, 2], "texture": "#plate" },
+        "up":    { "uv": [1, 1, 3, 3], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "top_bolt_ne",
+      "from": [13.6, 14, 1.3],
+      "to": [14.7, 14.8, 2.4],
+      "faces": {
+        "north": { "uv": [13, 1, 15, 2], "texture": "#plate" },
+        "east":  { "uv": [13, 1, 15, 2], "texture": "#plate" },
+        "south": { "uv": [13, 1, 15, 2], "texture": "#plate" },
+        "west":  { "uv": [13, 1, 15, 2], "texture": "#plate" },
+        "up":    { "uv": [13, 1, 15, 3], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "top_bolt_sw",
+      "from": [1.3, 14, 13.6],
+      "to": [2.4, 14.8, 14.7],
+      "faces": {
+        "north": { "uv": [1, 13, 3, 14], "texture": "#plate" },
+        "east":  { "uv": [1, 13, 3, 14], "texture": "#plate" },
+        "south": { "uv": [1, 13, 3, 14], "texture": "#plate" },
+        "west":  { "uv": [1, 13, 3, 14], "texture": "#plate" },
+        "up":    { "uv": [1, 13, 3, 15], "texture": "#plate" }
+      }
+    },
+    {
+      "name": "top_bolt_se",
+      "from": [13.6, 14, 13.6],
+      "to": [14.7, 14.8, 14.7],
+      "faces": {
+        "north": { "uv": [13, 13, 15, 14], "texture": "#plate" },
+        "east":  { "uv": [13, 13, 15, 14], "texture": "#plate" },
+        "south": { "uv": [13, 13, 15, 14], "texture": "#plate" },
+        "west":  { "uv": [13, 13, 15, 14], "texture": "#plate" },
+        "up":    { "uv": [13, 13, 15, 15], "texture": "#plate" }
+      }
+    }
+  ]
+}

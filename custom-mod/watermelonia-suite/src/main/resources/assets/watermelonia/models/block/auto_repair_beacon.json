@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": { "all": "watermelonia:block/auto_repair_beacon" }
+}

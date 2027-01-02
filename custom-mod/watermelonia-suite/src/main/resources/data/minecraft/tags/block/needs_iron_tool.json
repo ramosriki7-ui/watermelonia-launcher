@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "watermelonia:reinforced_rind_wall",
+    "watermelonia:alloy_bunker_wall",
+    "watermelonia:auto_repair_beacon",
+    "watermelonia:seed_turret"
+  ]
+}

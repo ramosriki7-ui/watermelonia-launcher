@@ -1,0 +1,14 @@
+{
+  "itemGroup.watermelonia_defense.defense": "Watermelonia Defense",
+
+  "block.watermelonia_defense.sentry_frame": "Sentry Frame",
+  "block.watermelonia_defense.bunker_blast_plate": "Bunker Blast Plate",
+  "block.watermelonia_defense.repair_beacon_core": "Repair Beacon Core",
+
+  "item.watermelonia_defense.supply_drop_flare": "Supply Drop Flare",
+  "item.watermelonia_defense.supply_drop_flare.tooltip": "Launches a tactical flame signal and broadcasts your coordinates.",
+  "item.watermelonia_defense.turret_targeting_chip": "Turret Targeting Chip",
+  "item.watermelonia_defense.defense_armor_plate": "Defense Armor Plate",
+
+  "message.watermelonia_defense.supply_drop_flare.beacon": "[Tactical Flare] %s deployed a supply beacon at [%s, %s, %s]!"
+}

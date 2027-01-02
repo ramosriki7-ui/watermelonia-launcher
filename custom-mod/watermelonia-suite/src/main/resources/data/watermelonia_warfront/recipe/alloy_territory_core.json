@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ATA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "watermelonia_machines:melon_alloy_ingot"
+    },
+    "T": {
+      "item": "watermelonia_warfront:rind_territory_core"
+    }
+  },
+  "result": {
+    "id": "watermelonia_warfront:alloy_territory_core",
+    "count": 1
+  }
+}

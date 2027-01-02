@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "watermelonia_industry:block/mana_fe_converter"
+  }
+}

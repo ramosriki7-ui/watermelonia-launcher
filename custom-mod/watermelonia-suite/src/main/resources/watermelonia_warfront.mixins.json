@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.watermelonia.warfront.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CbcPartialBlockDamageMixin",
+    "PointBlankExplosionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

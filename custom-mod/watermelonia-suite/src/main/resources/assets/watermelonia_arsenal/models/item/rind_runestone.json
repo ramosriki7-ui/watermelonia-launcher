@@ -1,0 +1,222 @@
+{
+  "credit": "Watermelonia 3D Model",
+  "gui_light": "side",
+  "textures": {
+    "stone": "minecraft:block/polished_deepslate",
+    "rind": "minecraft:block/melon_side",
+    "rune_glow": "minecraft:block/emerald_block",
+    "arcane": "minecraft:block/amethyst_block",
+    "gold": "minecraft:block/gold_block",
+    "particle": "minecraft:block/polished_deepslate"
+  },
+  "elements": [
+    {
+      "name": "tablet_core",
+      "from": [4.5, 2.5, 6.2],
+      "to": [11.5, 13, 9.8],
+      "faces": {
+        "north": {"uv": [0, 0, 14, 16], "texture": "#stone"},
+        "east": {"uv": [0, 0, 7, 16], "texture": "#stone"},
+        "south": {"uv": [0, 0, 14, 16], "texture": "#stone"},
+        "west": {"uv": [0, 0, 7, 16], "texture": "#stone"},
+        "up": {"uv": [0, 0, 14, 7], "texture": "#stone"},
+        "down": {"uv": [0, 0, 14, 7], "texture": "#stone"}
+      }
+    },
+    {
+      "name": "side_bevel_left",
+      "from": [3.5, 4, 6.6],
+      "to": [4.5, 11.5, 9.4],
+      "faces": {
+        "north": {"uv": [0, 0, 2, 15], "texture": "#rind"},
+        "east": {"uv": [0, 0, 6, 15], "texture": "#stone"},
+        "south": {"uv": [0, 0, 2, 15], "texture": "#rind"},
+        "west": {"uv": [0, 0, 6, 15], "texture": "#rind"},
+        "up": {"uv": [0, 0, 2, 6], "texture": "#rind"},
+        "down": {"uv": [0, 0, 2, 6], "texture": "#rind"}
+      }
+    },
+    {
+      "name": "side_bevel_right",
+      "from": [11.5, 4, 6.6],
+      "to": [12.5, 11.5, 9.4],
+      "faces": {
+        "north": {"uv": [0, 0, 2, 15], "texture": "#rind"},
+        "east": {"uv": [0, 0, 6, 15], "texture": "#rind"},
+        "south": {"uv": [0, 0, 2, 15], "texture": "#rind"},
+        "west": {"uv": [0, 0, 6, 15], "texture": "#stone"},
+        "up": {"uv": [0, 0, 2, 6], "texture": "#rind"},
+        "down": {"uv": [0, 0, 2, 6], "texture": "#rind"}
+      }
+    },
+    {
+      "name": "bottom_plinth",
+      "from": [4.2, 1.5, 6],
+      "to": [11.8, 2.8, 10],
+      "faces": {
+        "north": {"uv": [0, 0, 15, 3], "texture": "#gold"},
+        "east": {"uv": [0, 0, 8, 3], "texture": "#gold"},
+        "south": {"uv": [0, 0, 15, 3], "texture": "#gold"},
+        "west": {"uv": [0, 0, 8, 3], "texture": "#gold"},
+        "up": {"uv": [0, 0, 15, 8], "texture": "#stone"},
+        "down": {"uv": [0, 0, 15, 8], "texture": "#stone"}
+      }
+    },
+    {
+      "name": "top_arch",
+      "from": [5.2, 13, 6.5],
+      "to": [10.8, 14.3, 9.5],
+      "faces": {
+        "north": {"uv": [0, 0, 11, 3], "texture": "#rind"},
+        "east": {"uv": [0, 0, 6, 3], "texture": "#rind"},
+        "south": {"uv": [0, 0, 11, 3], "texture": "#rind"},
+        "west": {"uv": [0, 0, 6, 3], "texture": "#rind"},
+        "up": {"uv": [0, 0, 11, 6], "texture": "#gold"},
+        "down": {"uv": [0, 0, 11, 6], "texture": "#stone"}
+      }
+    },
+    {
+      "name": "top_crest_gem",
+      "from": [7.1, 14.3, 7.1],
+      "to": [8.9, 15.6, 8.9],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#arcane"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#arcane"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#arcane"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#arcane"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#arcane"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "rune_bar_center_front",
+      "from": [7.3, 5, 5.9],
+      "to": [8.7, 11, 6.3],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#rune_glow"},
+        "east": {"uv": [0, 0, 2, 12], "texture": "#rune_glow"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#rune_glow"},
+        "west": {"uv": [0, 0, 2, 12], "texture": "#rune_glow"},
+        "up": {"uv": [0, 0, 3, 2], "texture": "#rune_glow"},
+        "down": {"uv": [0, 0, 3, 2], "texture": "#rune_glow"}
+      }
+    },
+    {
+      "name": "rune_cross_front",
+      "from": [5.6, 7.8, 5.9],
+      "to": [10.4, 9.2, 6.3],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#rune_glow"},
+        "east": {"uv": [0, 0, 2, 3], "texture": "#rune_glow"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#rune_glow"},
+        "west": {"uv": [0, 0, 2, 3], "texture": "#rune_glow"},
+        "up": {"uv": [0, 0, 10, 2], "texture": "#rune_glow"},
+        "down": {"uv": [0, 0, 10, 2], "texture": "#rune_glow"}
+      }
+    },
+    {
+      "name": "rune_diamond_core_front",
+      "from": [6.7, 7.2, 5.7],
+      "to": [9.3, 9.8, 6],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#arcane"},
+        "east": {"uv": [0, 0, 2, 6], "texture": "#gold"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#arcane"},
+        "west": {"uv": [0, 0, 2, 6], "texture": "#gold"},
+        "up": {"uv": [0, 0, 6, 2], "texture": "#gold"},
+        "down": {"uv": [0, 0, 6, 2], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "rune_bar_center_back",
+      "from": [7.3, 5, 9.7],
+      "to": [8.7, 11, 10.1],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#rune_glow"},
+        "east": {"uv": [0, 0, 2, 12], "texture": "#rune_glow"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#rune_glow"},
+        "west": {"uv": [0, 0, 2, 12], "texture": "#rune_glow"},
+        "up": {"uv": [0, 0, 3, 2], "texture": "#rune_glow"},
+        "down": {"uv": [0, 0, 3, 2], "texture": "#rune_glow"}
+      }
+    },
+    {
+      "name": "rune_cross_back",
+      "from": [5.6, 7.8, 9.7],
+      "to": [10.4, 9.2, 10.1],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#rune_glow"},
+        "east": {"uv": [0, 0, 2, 3], "texture": "#rune_glow"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#rune_glow"},
+        "west": {"uv": [0, 0, 2, 3], "texture": "#rune_glow"},
+        "up": {"uv": [0, 0, 10, 2], "texture": "#rune_glow"},
+        "down": {"uv": [0, 0, 10, 2], "texture": "#rune_glow"}
+      }
+    },
+    {
+      "name": "gold_band_low",
+      "from": [3.3, 3.6, 6.3],
+      "to": [12.7, 4.4, 9.7],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 2], "texture": "#gold"},
+        "east": {"uv": [0, 0, 7, 2], "texture": "#gold"},
+        "south": {"uv": [0, 0, 16, 2], "texture": "#gold"},
+        "west": {"uv": [0, 0, 7, 2], "texture": "#gold"},
+        "up": {"uv": [0, 0, 16, 7], "texture": "#gold"},
+        "down": {"uv": [0, 0, 16, 7], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "gold_band_high",
+      "from": [3.3, 11.2, 6.3],
+      "to": [12.7, 12, 9.7],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 2], "texture": "#gold"},
+        "east": {"uv": [0, 0, 7, 2], "texture": "#gold"},
+        "south": {"uv": [0, 0, 16, 2], "texture": "#gold"},
+        "west": {"uv": [0, 0, 7, 2], "texture": "#gold"},
+        "up": {"uv": [0, 0, 16, 7], "texture": "#gold"},
+        "down": {"uv": [0, 0, 16, 7], "texture": "#gold"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [10, 0, 0],
+      "translation": [0, 2.2, 0.5],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [10, 0, 0],
+      "translation": [0, 2.2, 0.5],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "firstperson_righthand": {
+      "rotation": [5, -25, 0],
+      "translation": [1.5, 2.5, 0],
+      "scale": [0.58, 0.58, 0.58]
+    },
+    "firstperson_lefthand": {
+      "rotation": [5, 25, 0],
+      "translation": [-1.5, 2.5, 0],
+      "scale": [0.58, 0.58, 0.58]
+    },
+    "ground": {
+      "translation": [0, 2.5, 0],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "gui": {
+      "rotation": [20, 35, 0],
+      "translation": [0, -0.3, 0],
+      "scale": [0.9, 0.9, 0.9]
+    },
+    "head": {
+      "translation": [0, 6.5, 0],
+      "scale": [0.65, 0.65, 0.65]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "scale": [0.85, 0.85, 0.85]
+    }
+  }
+}

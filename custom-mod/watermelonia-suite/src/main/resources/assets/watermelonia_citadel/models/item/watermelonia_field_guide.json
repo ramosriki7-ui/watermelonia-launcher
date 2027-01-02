@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "watermelonia_citadel:item/watermelonia_field_guide" } }

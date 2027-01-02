@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "watermelonia_warfront:rind_breach_charge"
+    },
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "watermelonia_machines:melon_alloy_ingot"
+    },
+    {
+      "item": "watermelonia_machines:melon_alloy_ingot"
+    }
+  ],
+  "result": {
+    "id": "watermelonia_warfront:alloy_breach_charge",
+    "count": 1
+  }
+}

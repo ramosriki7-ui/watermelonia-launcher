@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "watermelonia_frontier:item/rind_titan_trophy"
+  }
+}

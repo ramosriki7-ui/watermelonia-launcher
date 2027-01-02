@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "watermelonia_aviation:item/aero_fuel_canister" } }

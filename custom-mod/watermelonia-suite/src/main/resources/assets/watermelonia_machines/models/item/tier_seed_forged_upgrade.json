@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "watermelonia_machines:item/tier_seed_forged_upgrade" } }

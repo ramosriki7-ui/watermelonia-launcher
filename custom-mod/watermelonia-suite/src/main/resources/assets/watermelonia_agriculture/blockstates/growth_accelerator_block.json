@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "watermelonia_agriculture:block/growth_accelerator_block"
+    }
+  }
+}

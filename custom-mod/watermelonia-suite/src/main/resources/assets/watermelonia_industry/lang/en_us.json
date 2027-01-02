@@ -1,0 +1,24 @@
+{
+  "itemGroup.watermelonia_industry.industry": "Watermelonia Industry",
+
+  "block.watermelonia_industry.sovereign_juice_reactor": "Sovereign Juice Reactor",
+  "block.watermelonia_industry.mana_fe_converter": "Mana-FE Converter",
+  "block.watermelonia_industry.pressurized_ore_washer": "Pressurized Ore Washer",
+  "block.watermelonia_industry.cryo_juice_radiator": "Cryo-Juice Radiator",
+  "block.watermelonia_industry.sovereign_nanite_printer": "Sovereign Nanite Printer",
+  "block.watermelonia_industry.bio_slag_compressor": "Bio-Slag Compressor",
+
+  "tooltip.watermelonia_industry.sovereign_juice_reactor": "Outputs 12,000 FE/t clean endgame power (boosted to 24,000 FE/t when adjacent to a Cryo-Juice Radiator!).",
+  "tooltip.watermelonia_industry.cryo_juice_radiator": "Sub-zero thermal sink: place directly beside a Sovereign Juice Reactor to boost output to 24,000 FE/t.",
+
+  "item.watermelonia_industry.quantum_repeater_core": "Quantum Repeater Core",
+  "item.watermelonia_industry.quantum_repeater_core.tooltip": "Phase-locked wireless power & AE2 signal relay core.",
+  "item.watermelonia_industry.high_torque_gearbox": "High-Torque Gearbox",
+  "item.watermelonia_industry.high_torque_gearbox.tooltip": "Reinforced melon-alloy planetary reduction assembly for heavy kinetics.",
+  "item.watermelonia_industry.telemetry_tablet": "Telemetry Tablet",
+  "item.watermelonia_industry.telemetry_tablet.tooltip": "Live gridwatch terminal for Juice Energy, FE flux, and drone fleets.",
+  "item.watermelonia_industry.worker_bot_chip": "Worker Bot Chip",
+  "item.watermelonia_industry.worker_bot_chip.tooltip": "Autonomous logistics & maintenance micro-controller.",
+  "item.watermelonia_industry.liquid_cryo_juice": "Liquid Cryo-Juice",
+  "item.watermelonia_industry.liquid_cryo_juice.tooltip": "Sub-zero melon coolant flask for reactor & machine overclocking."
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "watermelonia_agriculture:iron_melon_crop",
+    "watermelonia_agriculture:gold_melon_crop",
+    "watermelonia_agriculture:diamond_melon_crop",
+    "watermelonia_agriculture:emerald_melon_crop",
+    "watermelonia_agriculture:netherite_melon_crop",
+    "watermelonia_agriculture:zinc_melon_crop",
+    "watermelonia_agriculture:osmium_melon_crop",
+    "watermelonia_agriculture:certus_melon_crop",
+    "watermelonia_agriculture:uraninite_melon_crop",
+    "watermelonia_agriculture:azure_silver_melon_crop"
+  ]
+}

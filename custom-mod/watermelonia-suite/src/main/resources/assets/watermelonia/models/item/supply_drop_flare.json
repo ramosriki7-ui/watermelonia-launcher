@@ -1,0 +1,211 @@
+{
+  "credit": "Watermelonia 3D Model",
+  "gui_light": "side",
+  "textures": {
+    "body": "minecraft:block/red_concrete",
+    "dark": "minecraft:block/polished_deepslate",
+    "metal": "minecraft:block/iron_block",
+    "gold": "minecraft:block/gold_block",
+    "flare": "minecraft:block/redstone_block",
+    "rind": "minecraft:block/melon_side",
+    "particle": "minecraft:block/red_concrete"
+  },
+  "elements": [
+    {
+      "name": "lanyard_ring",
+      "from": [7.2, 0.2, 7.2],
+      "to": [8.8, 1.2, 8.8],
+      "faces": {
+        "north": {"uv": [0, 0, 4, 2], "texture": "#gold"},
+        "east": {"uv": [0, 0, 4, 2], "texture": "#gold"},
+        "south": {"uv": [0, 0, 4, 2], "texture": "#gold"},
+        "west": {"uv": [0, 0, 4, 2], "texture": "#gold"},
+        "up": {"uv": [0, 0, 4, 4], "texture": "#gold"},
+        "down": {"uv": [0, 0, 4, 4], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "bottom_endcap",
+      "from": [5.8, 1.2, 5.8],
+      "to": [10.2, 2.4, 10.2],
+      "faces": {
+        "north": {"uv": [0, 0, 9, 3], "texture": "#dark"},
+        "east": {"uv": [0, 0, 9, 3], "texture": "#dark"},
+        "south": {"uv": [0, 0, 9, 3], "texture": "#dark"},
+        "west": {"uv": [0, 0, 9, 3], "texture": "#dark"},
+        "up": {"uv": [0, 0, 9, 9], "texture": "#dark"},
+        "down": {"uv": [0, 0, 9, 9], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "grip_sleeve",
+      "from": [6.1, 2.4, 6.1],
+      "to": [9.9, 6.2, 9.9],
+      "faces": {
+        "north": {"uv": [0, 0, 8, 8], "texture": "#dark"},
+        "east": {"uv": [0, 0, 8, 8], "texture": "#dark"},
+        "south": {"uv": [0, 0, 8, 8], "texture": "#dark"},
+        "west": {"uv": [0, 0, 8, 8], "texture": "#dark"},
+        "up": {"uv": [0, 0, 8, 8], "texture": "#dark"},
+        "down": {"uv": [0, 0, 8, 8], "texture": "#dark"}
+      }
+    },
+    {
+      "name": "bottom_metal_band",
+      "from": [5.85, 6.2, 5.85],
+      "to": [10.15, 7, 10.15],
+      "faces": {
+        "north": {"uv": [0, 0, 9, 2], "texture": "#metal"},
+        "east": {"uv": [0, 0, 9, 2], "texture": "#metal"},
+        "south": {"uv": [0, 0, 9, 2], "texture": "#metal"},
+        "west": {"uv": [0, 0, 9, 2], "texture": "#metal"},
+        "up": {"uv": [0, 0, 9, 9], "texture": "#metal"},
+        "down": {"uv": [0, 0, 9, 9], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "main_tube",
+      "from": [6, 7, 6],
+      "to": [10, 12.2, 10],
+      "faces": {
+        "north": {"uv": [0, 0, 8, 11], "texture": "#body"},
+        "east": {"uv": [0, 0, 8, 11], "texture": "#body"},
+        "south": {"uv": [0, 0, 8, 11], "texture": "#body"},
+        "west": {"uv": [0, 0, 8, 11], "texture": "#body"},
+        "up": {"uv": [0, 0, 8, 8], "texture": "#body"},
+        "down": {"uv": [0, 0, 8, 8], "texture": "#body"}
+      }
+    },
+    {
+      "name": "rind_stripe_band",
+      "from": [5.85, 9, 5.85],
+      "to": [10.15, 10.4, 10.15],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 4], "texture": "#rind"},
+        "east": {"uv": [0, 0, 16, 4], "texture": "#rind"},
+        "south": {"uv": [0, 0, 16, 4], "texture": "#rind"},
+        "west": {"uv": [0, 0, 16, 4], "texture": "#rind"},
+        "up": {"uv": [0, 0, 9, 9], "texture": "#rind"},
+        "down": {"uv": [0, 0, 9, 9], "texture": "#rind"}
+      }
+    },
+    {
+      "name": "top_collar",
+      "from": [5.7, 12.2, 5.7],
+      "to": [10.3, 13.1, 10.3],
+      "faces": {
+        "north": {"uv": [0, 0, 10, 2], "texture": "#gold"},
+        "east": {"uv": [0, 0, 10, 2], "texture": "#gold"},
+        "south": {"uv": [0, 0, 10, 2], "texture": "#gold"},
+        "west": {"uv": [0, 0, 10, 2], "texture": "#gold"},
+        "up": {"uv": [0, 0, 10, 10], "texture": "#gold"},
+        "down": {"uv": [0, 0, 10, 10], "texture": "#gold"}
+      }
+    },
+    {
+      "name": "emitter_muzzle",
+      "from": [5.3, 13.1, 5.3],
+      "to": [10.7, 14.5, 10.7],
+      "faces": {
+        "north": {"uv": [0, 0, 11, 3], "texture": "#dark"},
+        "east": {"uv": [0, 0, 11, 3], "texture": "#dark"},
+        "south": {"uv": [0, 0, 11, 3], "texture": "#dark"},
+        "west": {"uv": [0, 0, 11, 3], "texture": "#dark"},
+        "up": {"uv": [0, 0, 11, 11], "texture": "#metal"},
+        "down": {"uv": [0, 0, 11, 11], "texture": "#dark"}
+      }
+    },
+    {
+      "name": "flare_charge_core",
+      "from": [6.3, 14.5, 6.3],
+      "to": [9.7, 15.6, 9.7],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#flare"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#flare"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#flare"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#flare"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#flare"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#flare"}
+      }
+    },
+    {
+      "name": "striker_latch",
+      "from": [10, 11.4, 7.2],
+      "to": [11, 12.6, 8.8],
+      "faces": {
+        "north": {"uv": [0, 0, 2, 3], "texture": "#metal"},
+        "east": {"uv": [0, 0, 4, 3], "texture": "#metal"},
+        "south": {"uv": [0, 0, 2, 3], "texture": "#metal"},
+        "west": {"uv": [0, 0, 4, 3], "texture": "#metal"},
+        "up": {"uv": [0, 0, 2, 4], "texture": "#metal"},
+        "down": {"uv": [0, 0, 2, 4], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "striker_lever",
+      "from": [10.4, 7.2, 7.4],
+      "to": [11.1, 11.4, 8.6],
+      "faces": {
+        "north": {"uv": [0, 0, 2, 9], "texture": "#metal"},
+        "east": {"uv": [0, 0, 3, 9], "texture": "#metal"},
+        "south": {"uv": [0, 0, 2, 9], "texture": "#metal"},
+        "west": {"uv": [0, 0, 3, 9], "texture": "#metal"},
+        "up": {"uv": [0, 0, 2, 3], "texture": "#metal"},
+        "down": {"uv": [0, 0, 2, 3], "texture": "#metal"}
+      }
+    },
+    {
+      "name": "safety_clip",
+      "from": [5.1, 10.6, 7.3],
+      "to": [5.9, 12.2, 8.7],
+      "faces": {
+        "north": {"uv": [0, 0, 2, 4], "texture": "#gold"},
+        "east": {"uv": [0, 0, 3, 4], "texture": "#gold"},
+        "south": {"uv": [0, 0, 2, 4], "texture": "#gold"},
+        "west": {"uv": [0, 0, 3, 4], "texture": "#gold"},
+        "up": {"uv": [0, 0, 2, 3], "texture": "#gold"},
+        "down": {"uv": [0, 0, 2, 3], "texture": "#gold"}
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 2.2, 0.5],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 0, 0],
+      "translation": [0, 2.2, 0.5],
+      "scale": [0.6, 0.6, 0.6]
+    },
+    "firstperson_righthand": {
+      "rotation": [-10, -25, 10],
+      "translation": [1.5, 2.5, 0],
+      "scale": [0.65, 0.65, 0.65]
+    },
+    "firstperson_lefthand": {
+      "rotation": [-10, 25, -10],
+      "translation": [-1.5, 2.5, 0],
+      "scale": [0.65, 0.65, 0.65]
+    },
+    "ground": {
+      "rotation": [90, 0, 0],
+      "translation": [0, 1.8, 0],
+      "scale": [0.55, 0.55, 0.55]
+    },
+    "gui": {
+      "rotation": [15, -35, -30],
+      "translation": [0.5, 0.2, 0],
+      "scale": [0.9, 0.9, 0.9]
+    },
+    "head": {
+      "translation": [0, 6.5, 0],
+      "scale": [0.7, 0.7, 0.7]
+    },
+    "fixed": {
+      "rotation": [0, 0, -45],
+      "scale": [0.9, 0.9, 0.9]
+    }
+  }
+}

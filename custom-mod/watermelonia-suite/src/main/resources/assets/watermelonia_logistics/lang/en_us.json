@@ -1,0 +1,24 @@
+{
+  "itemGroup.watermelonia_logistics.logistics": "Watermelonia Logistics",
+
+  "block.watermelonia_logistics.compressed_rind_asphalt": "Compressed Rind Asphalt",
+  "block.watermelonia_logistics.inductive_lane_marker": "Inductive Lane Marker",
+  "block.watermelonia_logistics.postal_landing_pad": "Postal Landing Pad",
+  "block.watermelonia_logistics.vehicle_repair_lift": "Vehicle Repair Lift",
+  "block.watermelonia_logistics.sovereign_transit_arch": "Sovereign Transit Arch",
+
+  "tooltip.watermelonia_logistics.compressed_rind_asphalt": "High-traction Alpine road paving: grants Speed II for 3s while walking or riding across it.",
+  "tooltip.watermelonia_logistics.inductive_lane_marker": "Illuminated inductive express lane: grants Speed III for 3s while sprinting or riding across it.",
+
+  "item.watermelonia_logistics.refined_melon_ethanol": "Refined Melon Ethanol",
+  "item.watermelonia_logistics.refined_melon_ethanol.tooltip": "Clean-burning bio-fuel distilled for engines & diesel generators.",
+  "item.watermelonia_logistics.astral_juice_octane": "Astral Juice Octane",
+  "item.watermelonia_logistics.astral_juice_octane.tooltip": "High-energy astral fuel blend engineered for airships and high-speed transit.",
+  "item.watermelonia_logistics.melon_alloy_suspension": "Melon Alloy Suspension",
+  "item.watermelonia_logistics.nitrous_juice_booster": "Nitrous Juice Booster",
+  "item.watermelonia_logistics.nitrous_juice_booster.tooltip": "Pressurized juice-nitrous canister for burst vehicle thrust.",
+  "item.watermelonia_logistics.autopilot_gyro": "Autopilot Gyro",
+  "item.watermelonia_logistics.autopilot_gyro.tooltip": "Stabilized rind-quartz gyroscope for autonomous airship & convoy guidance.",
+  "item.watermelonia_logistics.vehicle_capsule": "Vehicle Capsule",
+  "item.watermelonia_logistics.vehicle_capsule.tooltip": "Pocket containment unit calibrated for deploying Watermelonia transit craft."
+}

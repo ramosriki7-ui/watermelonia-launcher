@@ -1,0 +1,196 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "watermelonia_industry:block/sovereign_juice_reactor",
+    "casing": "watermelonia_industry:block/sovereign_juice_reactor",
+    "frame": "minecraft:block/netherite_block",
+    "gold": "minecraft:block/gold_block",
+    "copper": "minecraft:block/cut_copper",
+    "core": "minecraft:block/red_stained_glass",
+    "emerald": "minecraft:block/emerald_block"
+  },
+  "elements": [
+    {
+      "name": "reactor_base",
+      "from": [0.5, 0, 0.5],
+      "to": [15.5, 2.5, 15.5],
+      "faces": {
+        "north": { "uv": [0.5, 13.5, 15.5, 16], "texture": "#frame" },
+        "east":  { "uv": [0.5, 13.5, 15.5, 16], "texture": "#frame" },
+        "south": { "uv": [0.5, 13.5, 15.5, 16], "texture": "#frame" },
+        "west":  { "uv": [0.5, 13.5, 15.5, 16], "texture": "#frame" },
+        "up":    { "uv": [0.5, 0.5, 15.5, 15.5], "texture": "#frame" },
+        "down":  { "uv": [0.5, 0.5, 15.5, 15.5], "texture": "#frame", "cullface": "down" }
+      }
+    },
+    {
+      "name": "containment_chamber",
+      "from": [2, 2.5, 2],
+      "to": [14, 13.5, 14],
+      "faces": {
+        "north": { "uv": [2, 2.5, 14, 13.5], "texture": "#casing" },
+        "east":  { "uv": [2, 2.5, 14, 13.5], "texture": "#casing" },
+        "south": { "uv": [2, 2.5, 14, 13.5], "texture": "#casing" },
+        "west":  { "uv": [2, 2.5, 14, 13.5], "texture": "#casing" },
+        "up":    { "uv": [2, 2, 14, 14], "texture": "#casing" }
+      }
+    },
+    {
+      "name": "recessed_plasma_emitter",
+      "from": [5, 13.5, 5],
+      "to": [11, 14.5, 11],
+      "faces": {
+        "north": { "uv": [5, 1.5, 11, 2.5], "texture": "#gold" },
+        "east":  { "uv": [5, 1.5, 11, 2.5], "texture": "#gold" },
+        "south": { "uv": [5, 1.5, 11, 2.5], "texture": "#gold" },
+        "west":  { "uv": [5, 1.5, 11, 2.5], "texture": "#gold" },
+        "up":    { "uv": [5, 5, 11, 11], "texture": "#emerald" }
+      }
+    },
+    {
+      "name": "pylon_nw",
+      "from": [0.5, 2.5, 0.5],
+      "to": [3.25, 15, 3.25],
+      "faces": {
+        "north": { "uv": [12.75, 1, 15.5, 13.5], "texture": "#frame" },
+        "east":  { "uv": [12.75, 1, 15.5, 13.5], "texture": "#frame" },
+        "south": { "uv": [0.5, 1, 3.25, 13.5], "texture": "#frame" },
+        "west":  { "uv": [0.5, 1, 3.25, 13.5], "texture": "#frame" },
+        "up":    { "uv": [0.5, 0.5, 3.25, 3.25], "texture": "#gold" }
+      }
+    },
+    {
+      "name": "pylon_ne",
+      "from": [12.75, 2.5, 0.5],
+      "to": [15.5, 15, 3.25],
+      "faces": {
+        "north": { "uv": [0.5, 1, 3.25, 13.5], "texture": "#frame" },
+        "east":  { "uv": [12.75, 1, 15.5, 13.5], "texture": "#frame" },
+        "south": { "uv": [12.75, 1, 15.5, 13.5], "texture": "#frame" },
+        "west":  { "uv": [0.5, 1, 3.25, 13.5], "texture": "#frame" },
+        "up":    { "uv": [12.75, 0.5, 15.5, 3.25], "texture": "#gold" }
+      }
+    },
+    {
+      "name": "pylon_sw",
+      "from": [0.5, 2.5, 12.75],
+      "to": [3.25, 15, 15.5],
+      "faces": {
+        "north": { "uv": [0.5, 1, 3.25, 13.5], "texture": "#frame" },
+        "east":  { "uv": [0.5, 1, 3.25, 13.5], "texture": "#frame" },
+        "south": { "uv": [0.5, 1, 3.25, 13.5], "texture": "#frame" },
+        "west":  { "uv": [12.75, 1, 15.5, 13.5], "texture": "#frame" },
+        "up":    { "uv": [0.5, 12.75, 3.25, 15.5], "texture": "#gold" }
+      }
+    },
+    {
+      "name": "pylon_se",
+      "from": [12.75, 2.5, 12.75],
+      "to": [15.5, 15, 15.5],
+      "faces": {
+        "north": { "uv": [12.75, 1, 15.5, 13.5], "texture": "#frame" },
+        "east":  { "uv": [0.5, 1, 3.25, 13.5], "texture": "#frame" },
+        "south": { "uv": [12.75, 1, 15.5, 13.5], "texture": "#frame" },
+        "west":  { "uv": [12.75, 1, 15.5, 13.5], "texture": "#frame" },
+        "up":    { "uv": [12.75, 12.75, 15.5, 15.5], "texture": "#gold" }
+      }
+    },
+    {
+      "name": "pylon_cap_nw",
+      "from": [1, 15, 1],
+      "to": [2.75, 16, 2.75],
+      "faces": {
+        "north": { "uv": [13.25, 0, 15, 1], "texture": "#gold" },
+        "east":  { "uv": [13.25, 0, 15, 1], "texture": "#gold" },
+        "south": { "uv": [1, 0, 2.75, 1], "texture": "#gold" },
+        "west":  { "uv": [1, 0, 2.75, 1], "texture": "#gold" },
+        "up":    { "uv": [1, 1, 2.75, 2.75], "texture": "#emerald" }
+      }
+    },
+    {
+      "name": "pylon_cap_ne",
+      "from": [13.25, 15, 1],
+      "to": [15, 16, 2.75],
+      "faces": {
+        "north": { "uv": [1, 0, 2.75, 1], "texture": "#gold" },
+        "east":  { "uv": [13.25, 0, 15, 1], "texture": "#gold" },
+        "south": { "uv": [13.25, 0, 15, 1], "texture": "#gold" },
+        "west":  { "uv": [1, 0, 2.75, 1], "texture": "#gold" },
+        "up":    { "uv": [13.25, 1, 15, 2.75], "texture": "#emerald" }
+      }
+    },
+    {
+      "name": "pylon_cap_sw",
+      "from": [1, 15, 13.25],
+      "to": [2.75, 16, 15],
+      "faces": {
+        "north": { "uv": [1, 0, 2.75, 1], "texture": "#gold" },
+        "east":  { "uv": [1, 0, 2.75, 1], "texture": "#gold" },
+        "south": { "uv": [1, 0, 2.75, 1], "texture": "#gold" },
+        "west":  { "uv": [13.25, 0, 15, 1], "texture": "#gold" },
+        "up":    { "uv": [1, 13.25, 2.75, 15], "texture": "#emerald" }
+      }
+    },
+    {
+      "name": "pylon_cap_se",
+      "from": [13.25, 15, 13.25],
+      "to": [15, 16, 15],
+      "faces": {
+        "north": { "uv": [13.25, 0, 15, 1], "texture": "#gold" },
+        "east":  { "uv": [1, 0, 2.75, 1], "texture": "#gold" },
+        "south": { "uv": [13.25, 0, 15, 1], "texture": "#gold" },
+        "west":  { "uv": [13.25, 0, 15, 1], "texture": "#gold" },
+        "up":    { "uv": [13.25, 13.25, 15, 15], "texture": "#emerald" }
+      }
+    },
+    {
+      "name": "gold_collar_n",
+      "from": [3.25, 12.25, 1],
+      "to": [12.75, 14.25, 2],
+      "faces": {
+        "north": { "uv": [3.25, 1.75, 12.75, 3.75], "texture": "#gold" },
+        "up":    { "uv": [3.25, 1, 12.75, 2], "texture": "#gold" },
+        "down":  { "uv": [3.25, 14, 12.75, 15], "texture": "#copper" }
+      }
+    },
+    {
+      "name": "gold_collar_s",
+      "from": [3.25, 12.25, 14],
+      "to": [12.75, 14.25, 15],
+      "faces": {
+        "south": { "uv": [3.25, 1.75, 12.75, 3.75], "texture": "#gold" },
+        "up":    { "uv": [3.25, 14, 12.75, 15], "texture": "#gold" },
+        "down":  { "uv": [3.25, 1, 12.75, 2], "texture": "#copper" }
+      }
+    },
+    {
+      "name": "gold_collar_w",
+      "from": [1, 12.25, 3.25],
+      "to": [2, 14.25, 12.75],
+      "faces": {
+        "west":  { "uv": [3.25, 1.75, 12.75, 3.75], "texture": "#gold" },
+        "up":    { "uv": [1, 3.25, 2, 12.75], "texture": "#gold" },
+        "down":  { "uv": [1, 3.25, 2, 12.75], "texture": "#copper" }
+      }
+    },
+    {
+      "name": "gold_collar_e",
+      "from": [14, 12.25, 3.25],
+      "to": [15, 14.25, 12.75],
+      "faces": {
+        "east":  { "uv": [3.25, 1.75, 12.75, 3.75], "texture": "#gold" },
+        "up":    { "uv": [14, 3.25, 15, 12.75], "texture": "#gold" },
+        "down":  { "uv": [14, 3.25, 15, 12.75], "texture": "#copper" }
+      }
+    },
+    {
+      "name": "core_viewport_ring",
+      "from": [1.5, 4.5, 5],
+      "to": [14.5, 10.5, 11],
+      "faces": {
+        "east":  { "uv": [5, 5.5, 11, 11.5], "texture": "#core" },
+        "west":  { "uv": [5, 5.5, 11, 11.5], "texture": "#core" }
+      }
+    }
+  ]
+}
