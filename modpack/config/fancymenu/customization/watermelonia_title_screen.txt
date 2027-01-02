@@ -1,0 +1,314 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  render_custom_elements_behind_vanilla = false
+  last_edited_time = 1767000000000
+  is_enabled = true
+  fixed_mode = false
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+  show_screen_background_overlay_on_custom_background = false
+  apply_vanilla_background_blur = false
+  widget_identifier_revision = 2
+}
+
+menu_background {
+  image_path = [source:local]/config/fancymenu/assets/main_menu_bg.png
+  slide = false
+  repeat_texture = false
+  parallax = false
+  parallax_intensity = 0.02
+  invert_parallax = false
+  restart_animated_on_menu_load = false
+  instance_identifier = wm_title_hero_bg
+  background_type = image
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = false
+}
+
+customization {
+  action = autoscale
+  basewidth = 960
+  baseheight = 540
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_logo_widget
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_splash_widget
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_realms_notification_icons_widget
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_realms_button
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_branding_widget
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  is_hidden = true
+}
+
+element {
+  source = [source:local]/config/fancymenu/assets/watermelonia_logo.png
+  repeat_texture = false
+  nine_slice_texture = false
+  nine_slice_texture_border_x = 5
+  nine_slice_texture_border_y = 5
+  image_tint = #FFFFFF
+  element_type = image
+  instance_identifier = wm_sidebar_brand_logo
+  appearance_delay = no_delay
+  appearance_delay_seconds = 1.0
+  fade_in_v2 = no_fading
+  fade_in_speed = 1.0
+  fade_out = no_fading
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  auto_sizing = false
+  sticky_anchor = false
+  anchor_point = top-left
+  x = 16
+  y = 28
+  width = 230
+  height = 53
+  stretch_x = false
+  stretch_y = false
+  stay_on_screen = true
+}
+
+element {
+  [executable_action_instance:wm_join_official_server][action_type:joinserver] = play.watermelonia.org:25565
+  label = §a§l▶ JOIN WATERMELONIA
+  hoverlabel = §2§l▶ PLAY.WATERMELONIA.ORG
+  description = Connect directly to Watermelonia Official Server
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  nine_slice_border_x = 5
+  nine_slice_border_y = 5
+  navigatable = true
+  element_type = custom_button
+  instance_identifier = wm_join_server_btn
+  appearance_delay = no_delay
+  appearance_delay_seconds = 1.0
+  fade_in_v2 = no_fading
+  fade_in_speed = 1.0
+  fade_out = no_fading
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  auto_sizing = false
+  sticky_anchor = false
+  anchor_point = top-left
+  x = 26
+  y = 108
+  width = 210
+  height = 22
+  stretch_x = false
+  stretch_y = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  label = Servers
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  navigatable = true
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_multiplayer_button
+  anchor_point = top-left
+  x = 26
+  y = 138
+  width = 102
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+element {
+  [executable_action_instance:wm_open_live_map][action_type:openlink] = https://watermelonia.org/map/
+  label = §b3D Map
+  hoverlabel = §3Open Live Map
+  description = Open Watermelonia Live 3D BlueMap
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  nine_slice_border_x = 5
+  nine_slice_border_y = 5
+  navigatable = true
+  element_type = custom_button
+  instance_identifier = wm_live_map_btn
+  appearance_delay = no_delay
+  appearance_delay_seconds = 1.0
+  fade_in_v2 = no_fading
+  fade_in_speed = 1.0
+  fade_out = no_fading
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  auto_sizing = false
+  sticky_anchor = false
+  anchor_point = top-left
+  x = 134
+  y = 138
+  width = 102
+  height = 20
+  stretch_x = false
+  stretch_y = false
+  stay_on_screen = true
+}
+
+vanilla_button {
+  label = Solo World
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  navigatable = true
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_singleplayer_button
+  anchor_point = top-left
+  x = 26
+  y = 164
+  width = 210
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  label = Modpack
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  navigatable = true
+  element_type = vanilla_button
+  instance_identifier = titlescreen_mods_button
+  anchor_point = top-left
+  x = 26
+  y = 190
+  width = 210
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  navigatable = true
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_options_button
+  anchor_point = top-left
+  x = 26
+  y = 222
+  width = 102
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  navigatable = true
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_quit_button
+  anchor_point = top-left
+  x = 134
+  y = 222
+  width = 102
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  navigatable = true
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_language_button
+  anchor_point = top-left
+  x = 26
+  y = 248
+  width = 20
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  navigatable = true
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_accessibility_button
+  anchor_point = top-left
+  x = 50
+  y = 248
+  width = 20
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+element {
+  interactable = false
+  source = §6WATERMELONIA §fv4.0 §8// §aNeoForge 1.21.1%n%§7play.watermelonia.org
+  source_mode = direct
+  shadow = true
+  scale = 0.9
+  base_color = #E6EDF3
+  line_spacing = 2
+  enable_scrolling = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  parse_markdown = false
+  element_type = text_v2
+  instance_identifier = wm_sidebar_footer_badge
+  anchor_point = bottom-left
+  x = 18
+  y = -30
+  width = 230
+  height = 24
+  stay_on_screen = true
+}

@@ -1,0 +1,75 @@
+##[general]
+
+I:default_gui_scale = '-1';
+B:force_fullscreen = 'false';
+B:play_vanilla_menu_music = 'true';
+
+
+##[customization]
+
+B:modpack_mode = 'true';
+B:show_customization_overlay = 'false';
+B:advanced_customization_mode = 'false';
+
+
+##[loading]
+
+B:game_intro_fade_out = 'true';
+S:game_intro_sound_channel = 'master';
+S:preload_resources = '[source:local]/config/fancymenu/assets/loading_screen.png;[source:local]/config/fancymenu/assets/main_menu_bg.png;[source:local]/config/fancymenu/assets/watermelonia_logo.png;';
+B:allow_game_intro_skip = 'true';
+S:game_intro_animation_name = '';
+F:game_intro_volume = '1.0';
+S:custom_game_intro_skip_text = '';
+B:game_intro_ignore_animation_loops = 'true';
+
+
+##[window]
+
+B:show_custom_window_icon = 'true';
+S:custom_window_icon_macos = '[source:local]/config/fancymenu/assets/window_icon_32.png';
+S:custom_window_icon_32 = '[source:local]/config/fancymenu/assets/window_icon_32.png';
+S:custom_window_title = 'Watermelonia v4.0 - Sovereign Edition';
+S:custom_window_icon_16 = '[source:local]/config/fancymenu/assets/window_icon_16.png';
+
+
+##[global_customizations]
+
+B:show_achievement_toasts = 'true';
+B:seamless_world_loading = 'false';
+S:global_menu_background_texture = '';
+B:global_menu_background_preserve_aspect_ratio = 'true';
+
+
+##[multiplayer_screen]
+
+B:show_multiplayer_screen_server_icons = 'true';
+
+
+##[singleplayer_screen]
+
+B:show_singleplayer_screen_world_icons = 'true';
+
+
+##[ui]
+
+B:enable_ui_animations = 'true';
+S:ui_scale_v2 = 'auto';
+I:context_menu_hover_open_speed = '1';
+S:ui_theme = 'dark';
+B:pip_window_docking = 'true';
+B:enable_ui_blur = 'false';
+F:ui_blur_intensity = '9.0';
+B:use_minecraft_font = 'false';
+B:play_ui_click_sounds = 'true';
+B:smooth_font_multiline_rendering = 'false';
+
+
+##[debug_overlay]
+
+B:show_debug_overlay = 'false';
+
+
+##[tutorial]
+
+B:show_welcome_screen = 'false';
