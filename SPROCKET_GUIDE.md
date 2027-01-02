@@ -15,6 +15,7 @@ Always answer in 1–2 punchy sentences (keep voice chat fast & friendly).
 ## PvP, Territories & Raiding (`watermelonia_warfront` — testing on `test01`)
 - **Territory Cores (T1–T4):** Claim a radius (`16 / 24 / 32 / 48` blocks). Commands: `/warfront info`, `/warfront trust <player>`, `/warfront untrust <player>`.
 - **Rust-Style Upkeep:** Feed **Rind Plates (1)**, **Melon Alloy (2)**, or **Diamonds (4)** right into the core — or automate with **hoppers, Create belts/funnels, AE2 export buses, or Tom's Storage**. Max 7 days stored; 48h decay grace if empty.
-- **Raids Any Time:** Offline cores take **50% less damage**. Use **Breach Charges** (T1–T4), **Cluster Seed Grenades**, **CBC cannons**, or the **Sovereign Juice Grimoire** (`Sneak+RClick` cycle: `WARD`, `BLINK`, `BURST`, `PULSE`; hold `RClick` to cast).
-- **Ships:** Territory & spawn protection automatically tracks **Create Aeronautics / Sable** ship positions.
-- **Jade:** Hover any Territory Core to see Owner, Tier, HP, Status, Radius, Members & Upkeep days.
+- **Raids Any Time:** Offline cores take **50% less damage**. Use **Breach Charges** (T1–T4), **Cluster Seed Grenades**, **CBC cannons**, **Rind Runestones** (one-shot mini-spells), or the **Sovereign Juice Grimoire** (`Sneak+RClick` cycle: `WARD`, `BLINK`, `BURST`, `PULSE`; hold `RClick` to cast).
+- **Bounties & Recon:** PvP kills drop **Sovereign Dog Tags** (redeem at any **Bounty Board** for **Diamonds**). **Juice Thermal Scope** pings nearby targets & the nearest enemy core (48m).
+- **Flying Ship Cores:** Place a Territory Core on a **Create Aeronautics / Sable** ship for a compact moving claim (`12 / 18 / 24 / 32` radius). Overlapping enemy ship bubbles become contested airspace!
+- **Jade & Live Map:** Hover any Territory Core for Owner, Tier, Mode (`Flying Ship Core`), HP, Status, Radius, Members & Upkeep days. Live JSON export: `warfront/territories.json`.

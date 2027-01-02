@@ -13,8 +13,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(WatermeloniaArsenal.MOD_ID);
 
-    public static final DeferredBlock<Block> BOUNTY_BOARD = registerArsenalBlock(
-            "bounty_board", 4.5f, 30.0f, 0, SoundType.WOOD);
+    public static final DeferredBlock<Block> BOUNTY_BOARD = BLOCKS.register("bounty_board",
+            () -> new BountyBoardBlock(BlockBehaviour.Properties.of()
+                    .strength(4.5f, 30.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.WOOD)));
 
     public static final DeferredBlock<Block> ARENA_RIND_TOTEM = registerArsenalBlock(
             "arena_rind_totem", 6.0f, 120.0f, 12, SoundType.AMETHYST);

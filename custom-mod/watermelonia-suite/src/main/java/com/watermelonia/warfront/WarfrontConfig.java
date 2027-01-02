@@ -16,6 +16,8 @@ public final class WarfrontConfig {
 
     /** Half-width (blocks) of the square claimed area, full world height. */
     public static final int[] RADIUS = {16, 24, 32, 48};
+    /** Compact radius when a Territory Core is mounted on a flying Create Aeronautics / Sable ship. */
+    public static final int[] SHIP_RADIUS = {12, 18, 24, 32};
     public static final int[] MAX_HEALTH = {1500, 4000, 9000, 20000};
     /** Upkeep units consumed per day. */
     public static final int[] DAILY_COST = {2, 4, 8, 16};

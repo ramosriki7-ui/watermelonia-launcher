@@ -37,6 +37,9 @@ public class TerritoryCoreBlockEntity extends BlockEntity {
     private long decayStartTick = -1L;
     private long lastDamageTick = 0L;
     private int checkCounter = 0;
+    @Nullable
+    private BlockPos lastIndexedCenter;
+    private int lastIndexedRadius = 0;
 
     public TerritoryCoreBlockEntity(BlockPos pos, BlockState state) {
         super(WarfrontRegistry.TERRITORY_CORE_BE.get(), pos, state);
@@ -52,8 +55,30 @@ public class TerritoryCoreBlockEntity extends BlockEntity {
         return Math.min(3, Math.max(0, getTier() - 1));
     }
 
+    public boolean isMobile() {
+        return level != null && com.watermelonia.warfront.compat.SableBridge.isOnShip(level, worldPosition);
+    }
+
+    public BlockPos getEffectiveWorldPos() {
+        return level != null ? com.watermelonia.warfront.compat.SableBridge.toWorldPos(level, worldPosition) : worldPosition;
+    }
+
+    @Nullable
+    BlockPos getLastIndexedCenter() {
+        return lastIndexedCenter;
+    }
+
+    int getLastIndexedRadius() {
+        return lastIndexedRadius;
+    }
+
+    void markIndexedAt(BlockPos center, int radius) {
+        this.lastIndexedCenter = center;
+        this.lastIndexedRadius = radius;
+    }
+
     public int getRadius() {
-        return WarfrontConfig.RADIUS[idx()];
+        return isMobile() ? WarfrontConfig.SHIP_RADIUS[idx()] : WarfrontConfig.RADIUS[idx()];
     }
 
     public int getMaxHealth() {
@@ -94,7 +119,7 @@ public class TerritoryCoreBlockEntity extends BlockEntity {
     }
 
     public boolean covers(BlockPos p) {
-        BlockPos c = getBlockPos();
+        BlockPos c = getEffectiveWorldPos();
         int r = getRadius();
         return Math.abs(p.getX() - c.getX()) <= r && Math.abs(p.getZ() - c.getZ()) <= r;
     }
@@ -289,6 +314,12 @@ public class TerritoryCoreBlockEntity extends BlockEntity {
             return;
         }
         core.checkCounter = 0;
+        // Mobile flying ship core: re-index ONLY when crossing a chunk boundary (zero idle overhead)
+        BlockPos worldNow = core.getEffectiveWorldPos();
+        BlockPos prev = core.lastIndexedCenter;
+        if (prev == null || (worldNow.getX() >> 4) != (prev.getX() >> 4) || (worldNow.getZ() >> 4) != (prev.getZ() >> 4)) {
+            TerritoryManager.reindex(serverLevel, core, worldNow);
+        }
         long now = serverLevel.getGameTime();
         boolean changed = false;
 

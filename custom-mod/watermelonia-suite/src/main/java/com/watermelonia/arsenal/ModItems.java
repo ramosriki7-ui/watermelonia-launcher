@@ -36,13 +36,13 @@ public class ModItems {
             () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<Item> JUICE_THERMAL_SCOPE = ITEMS.register("juice_thermal_scope",
-            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+            () -> new JuiceThermalScopeItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static final DeferredItem<Item> SOVEREIGN_JUICE_GRIMOIRE = ITEMS.register("sovereign_juice_grimoire",
             () -> new SovereignJuiceGrimoireItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     public static final DeferredItem<Item> RIND_RUNESTONE = ITEMS.register("rind_runestone",
-            () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+            () -> new RindRunestoneItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<Item> ADRENALINE_INJECTOR = ITEMS.register("adrenaline_injector",
             () -> new AdrenalineInjectorItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
@@ -51,7 +51,7 @@ public class ModItems {
             () -> new ClusterSeedGrenadeItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<Item> SOVEREIGN_DOG_TAG = ITEMS.register("sovereign_dog_tag",
-            () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+            () -> new SovereignDogTagItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ARSENAL_TAB =
             CREATIVE_MODE_TABS.register("arsenal", () -> CreativeModeTab.builder()

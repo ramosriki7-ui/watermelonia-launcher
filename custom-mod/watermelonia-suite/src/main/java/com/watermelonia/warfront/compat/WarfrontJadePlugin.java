@@ -41,6 +41,7 @@ public class WarfrontJadePlugin implements IWailaPlugin {
                 data.putInt("Days", core.daysOfUpkeepLeft());
                 data.putBoolean("Breached", core.isBreached());
                 data.putBoolean("Decaying", core.isDecaying());
+                data.putBoolean("Mobile", core.isMobile());
                 data.putInt("Members", core.getTrusted().size() + 1);
             }
         }
@@ -66,6 +67,9 @@ public class WarfrontJadePlugin implements IWailaPlugin {
 
             tooltip.add(Component.literal("Owner: " + owner).withStyle(ChatFormatting.WHITE));
             tooltip.add(Component.literal("Tier: " + tier).withStyle(ChatFormatting.WHITE));
+            if (d.getBoolean("Mobile")) {
+                tooltip.add(Component.literal("Mode: Flying Ship Core").withStyle(ChatFormatting.AQUA));
+            }
 
             String hpText = hp + "/" + maxHp;
             ChatFormatting hpColor = ChatFormatting.GREEN;

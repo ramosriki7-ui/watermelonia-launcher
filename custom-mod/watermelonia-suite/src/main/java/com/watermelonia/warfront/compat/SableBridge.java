@@ -54,6 +54,23 @@ public final class SableBridge {
     private SableBridge() {
     }
 
+    /** Returns true if this position sits inside a moving Create Aeronautics / Sable ship sub-level. */
+    public static boolean isOnShip(Level level, BlockPos pos) {
+        if (!SABLE_PRESENT || level == null || pos == null) {
+            return false;
+        }
+        try {
+            Object container = CONTAINER_CACHE.get(level);
+            if (container == null) {
+                container = getContainerMethod.invoke(null, level);
+                CONTAINER_CACHE.put(level, container == null ? MISSING_CONTAINER : container);
+            }
+            return container != MISSING_CONTAINER && Boolean.TRUE.equals(inBoundsMethod.invoke(container, pos));
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public static BlockPos toWorldPos(Level level, BlockPos pos) {
         if (!SABLE_PRESENT || level == null || pos == null) {
             return pos;

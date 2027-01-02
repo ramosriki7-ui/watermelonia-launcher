@@ -150,4 +150,19 @@ public final class WarfrontEvents {
         // Attacking ends your own respawn grace.
         RESPAWN_GRACE.remove(attacker.getUUID());
     }
+
+    @SubscribeEvent
+    public static void onDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer victim)) {
+            return;
+        }
+        if (!(event.getSource().getEntity() instanceof ServerPlayer killer) || killer == victim) {
+            return;
+        }
+        // Drop a stamped Sovereign Dog Tag redeemable at any Bounty Board for Diamonds
+        int bounty = TerritoryManager.inSpawn(victim.level(), victim.blockPosition()) ? 1 : 3;
+        net.minecraft.world.item.ItemStack tag =
+                com.watermelonia.arsenal.SovereignDogTagItem.createForKill(victim.getGameProfile().getName(), bounty);
+        victim.spawnAtLocation(tag);
+    }
 }
