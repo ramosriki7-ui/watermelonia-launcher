@@ -1,6 +1,6 @@
 # Watermelonia — STATUS (update at end of each session)
 
-Last updated: 2026-12-31 (written during reorganization; details are in CHANGELOG.md)
+Last updated: 2027-01-01 (promoted Warfront + perf + Sprocket/MelonOps shared brain to live!)
 
 ## Known state (from CHANGELOG / SETUP_SUMMARY / git log)
 - Modpack v3.1.0 on NeoForge 1.21.1: KubeJS recipe rebalance, 10 custom mods, `.mrpack` published at watermelonia.org/download/Watermelonia-Modded.mrpack
@@ -20,8 +20,10 @@ Last updated: 2026-12-31 (written during reorganization; details are in CHANGELO
 
 ## Warfront (2027-01-01)
 - New mod `watermelonia_warfront` inside watermelonia-suite (territory cores T1-T4, Rust-style upkeep + hopper/belt/AE2 item handler, breach charges, spawn PvP-safety, respawn grace). Plan: FOUR_MOD_DEVELOPMENT_PATH.md.
-- Added `WarfrontJadePlugin` (Jade 15.10.6 tooltip for Territory Cores) and `SovereignJuiceGrimoireItem` (4-rune Strangeways-inspired PvP caster: WARD / BLINK / BURST / PULSE, drafted via local `qwen3-coder:30b` at 82–158 tok/s).
-- Verified via `javap` on `test01` jars: **CBC 5.11.7** (`PartialBlockDamageManager`) and **Point Blank 2.2.0** (`CustomExplosion`) bypass NeoForge's `ExplosionEvent`. Added `@Pseudo` Mixins (`CbcPartialBlockDamageMixin`, `PointBlankExplosionMixin`, registered in `watermelonia_warfront.mixins.json`) + `WarfrontProtection` + `SableBridge` (Create Aeronautics ship sub-level -> overworld coords) and hooked into `WarfrontEvents` + `BreachChargeBlock`.
-- Performance pass (2027-01-01): 48-block `getViewDistance()` culling on `TerritoryCoreRenderer`, `RepairBeaconCoreRenderer`, `SentryFrameRenderer`; O(1) chunk-keyed spatial index in `TerritoryManager`; cached `SubLevelContainer` per `Level` in `SableBridge`; added `spark-1.10.124-neoforge.jar` + `alternate_current-mc1.21-1.9.0.jar` to `test01` (kept all existing mods, skipped Chunky per Ricky).
-- Built cleanly (`643,293` bytes) and deploying to `test01` (port 25566; live `watchdog01` untouched). Jar: `custom-mod/watermelonia-suite/dist/watermelonia-suite-2.0.0-warfront.jar`.
+- Added `WarfrontJadePlugin` (Jade 15.10.6 tooltip for Territory Cores), `SovereignJuiceGrimoireItem` (4-rune Strangeways-inspired PvP caster: WARD / BLINK / BURST / PULSE), and `ClusterSeedGrenadeItem` (Tier 2 throwable cluster burst) — all drafted locally via `qwen3-coder:30b` at 82–158 tok/s ($0).
+- Verified via `javap` + live world test at `(10, 121, 10)` (fortress, hopper upkeep `3 diamonds -> 12`, dirt rejected, breach charge fizzled in spawn, Sentry/Repair/SkyDock intact). Reusable script: `scripts/warfront_world_test.py` (`gameserver:~/scripts/`).
+- Performance pass: 48-block `getViewDistance()` culling on 3 renderers; O(1) chunk-keyed `TerritoryManager` index; cached `SubLevelContainer` in `SableBridge`; added `spark-1.10.124-neoforge.jar` + `alternate_current-mc1.21-1.9.0.jar` (all existing mods kept, Chunky skipped).
+- **Shared AI Brain:** Created `gameserver:~/player-bot/shared_brain.py` so both **Sprocket** (Chief Spawn Guide & Field Scout) and **MelonOps** (SE Hangar Shipwright & Admin) auto-reload `STATUS.md`, `SPROCKET_GUIDE.md`, and `modpack_index.json`. Fixed `watermelonia-webui.service` (`vector_db` ownership) & `watermelonia-backup.service` (`DeleteLocalBackup`).
+- **Launcher:** Filtered AI players (`Sprocket`, `MelonOps`) from online count/roster (`MinecraftPingClient.cs`). Custom FancyMenu title & pause screens + zero first-launch popup configs committed (`iris.properties`, `journeymap.core.config`, `modpack_mode=true`).
+- Promoted to live `watchdog01` (`play.watermelonia.org:25565`) alongside the KubeJS `08_v4_progression_overhaul.js` fix. Jar backup: `jar-backups/watermelonia-suite-2.0.0.pre-warfront-live.jar`.
 - Ollama optimization: unloaded Forever-pinned `qwen3:4b` (7.5 GB), set `OLLAMA_KEEP_ALIVE=10m`, locked `num_ctx` to 4096/8192 in `mc-hybrid-agent/litellm_config.yaml` so `qwen3-coder:30b` runs 100% GPU (19 GB).
