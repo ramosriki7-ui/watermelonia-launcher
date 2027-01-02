@@ -140,7 +140,8 @@ namespace WatermeloniaLauncher
                 Dictionary<string, object> playersDict = JsonHelper.GetDict(root, "players");
                 if (playersDict != null)
                 {
-                    result.PlayersOnline = JsonHelper.GetInt(playersDict, "online", 0);
+                    int rawOnline = JsonHelper.GetInt(playersDict, "online", 0);
+                    int aiCount = 0;
                     result.PlayersMax = JsonHelper.GetInt(playersDict, "max", 0);
                     object[] sampleArr = JsonHelper.GetArray(playersDict, "sample");
                     if (sampleArr != null)
@@ -151,13 +152,17 @@ namespace WatermeloniaLauncher
                             if (pEntry != null)
                             {
                                 string pName = StripFormattingCodes(JsonHelper.GetString(pEntry, "name", "")).Trim();
-                                if (!string.IsNullOrEmpty(pName))
+                                if (string.IsNullOrEmpty(pName)) continue;
+                                if (IsAiPlayer(pName))
                                 {
-                                    result.SamplePlayers.Add(pName);
+                                    aiCount++;
+                                    continue;
                                 }
+                                result.SamplePlayers.Add(pName);
                             }
                         }
                     }
+                    result.PlayersOnline = Math.Max(0, rawOnline - aiCount);
                 }
 
                 if (root.ContainsKey("description"))
@@ -514,5 +519,10 @@ namespace WatermeloniaLauncher
                 stream.WriteByte((byte)((value >> (i * 8)) & 0xFF));
             }
         }
-    }
+
+        private static bool IsAiPlayer(string name)
+        {
+            return string.Equals(name, "Sprocket", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(name, "MelonOps", StringComparison.OrdinalIgnoreCase);
+        }    }
 }
