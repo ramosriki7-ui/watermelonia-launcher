@@ -31,7 +31,22 @@ public final class WarfrontCommands {
                                 .executes(ctx -> trust(ctx, false))))
                 .then(Commands.literal("selftest")
                         .requires(src -> src.hasPermission(4))
-                        .executes(ctx -> WarfrontSelfTest.run(ctx.getSource()))));
+                        .executes(ctx -> WarfrontSelfTest.run(ctx.getSource())))
+                .then(Commands.literal("spawncore")
+                        .requires(src -> src.hasPermission(4))
+                        .executes(ctx -> {
+                            net.minecraft.core.BlockPos p = new net.minecraft.core.BlockPos(0, 121, 0);
+                            ctx.getSource().getServer().overworld().setBlock(p, WarfrontRegistry.CITADEL_SPAWN_CORE.get().defaultBlockState(), 3);
+                            ctx.getSource().sendSuccess(() -> Component.literal("Placed Watermelonia Citadel Core at " + p.toShortString()), true);
+                            return 1;
+                        }))
+                .then(Commands.literal("spawnship")
+                        .requires(src -> src.hasPermission(4))
+                        .then(Commands.argument("type", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .suggests((ctx, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                        new String[]{"skiff", "frigate", "dreadnought", "citadel"}, b))
+                                .executes(ctx -> WarfrontShipSpawner.spawn(ctx,
+                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "type"))))));
     }
 
     private static TerritoryCoreBlockEntity claimHere(ServerPlayer player) {

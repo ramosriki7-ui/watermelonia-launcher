@@ -51,6 +51,22 @@ public final class WarfrontRegistry {
         }
     }
 
+    public static final DeferredBlock<SpawnCitadelCoreBlock> CITADEL_SPAWN_CORE = BLOCKS.register("citadel_spawn_core",
+            () -> new SpawnCitadelCoreBlock(BlockBehaviour.Properties.of()
+                    .strength(-1.0f, 3600000.0f)
+                    .sound(SoundType.AMETHYST)
+                    .lightLevel(s -> 15)
+                    .noOcclusion()
+                    .noLootTable()));
+
+    static {
+        ITEMS.register("citadel_spawn_core", () -> new BlockItem(CITADEL_SPAWN_CORE.get(), new Item.Properties().rarity(Rarity.EPIC)));
+    }
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SpawnCitadelCoreBlockEntity>> SPAWN_CITADEL_CORE_BE =
+            BLOCK_ENTITIES.register("citadel_spawn_core", () -> BlockEntityType.Builder.of(
+                    SpawnCitadelCoreBlockEntity::new, CITADEL_SPAWN_CORE.get()).build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TerritoryCoreBlockEntity>> TERRITORY_CORE_BE =
             BLOCK_ENTITIES.register("territory_core", () -> BlockEntityType.Builder.of(
                     TerritoryCoreBlockEntity::new,
@@ -61,6 +77,7 @@ public final class WarfrontRegistry {
                     .title(Component.translatable("itemGroup.watermelonia_warfront.warfront"))
                     .icon(() -> new ItemStack(CORES.get(3).get()))
                     .displayItems((params, output) -> {
+                        output.accept(CITADEL_SPAWN_CORE.get());
                         CORES.forEach(b -> output.accept(b.get()));
                         CHARGES.forEach(b -> output.accept(b.get()));
                     })

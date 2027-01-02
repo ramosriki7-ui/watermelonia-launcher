@@ -15,5 +15,6 @@ public final class WarfrontClientEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(WarfrontRegistry.TERRITORY_CORE_BE.get(), TerritoryCoreRenderer::new);
+        event.registerBlockEntityRenderer(WarfrontRegistry.SPAWN_CITADEL_CORE_BE.get(), SpawnCitadelCoreRenderer::new);
     }
 }

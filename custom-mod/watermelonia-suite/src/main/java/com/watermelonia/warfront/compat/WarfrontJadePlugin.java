@@ -19,6 +19,23 @@ public class WarfrontJadePlugin implements IWailaPlugin {
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         registration.registerBlockComponent(TerritoryCoreProvider.INSTANCE, TerritoryCoreBlock.class);
+        registration.registerBlockComponent(SpawnCitadelProvider.INSTANCE, com.watermelonia.warfront.SpawnCitadelCoreBlock.class);
+    }
+
+    public enum SpawnCitadelProvider implements IBlockComponentProvider {
+        INSTANCE;
+
+        @Override
+        public ResourceLocation getUid() {
+            return ResourceLocation.fromNamespaceAndPath("watermelonia_warfront", "citadel_spawn_core");
+        }
+
+        @Override
+        public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+            tooltip.add(Component.literal("Mode: Spawn Citadel (Indestructible)").withStyle(ChatFormatting.GREEN));
+            tooltip.add(Component.literal("128m Safe Zone · PvP & Explosions OFF").withStyle(ChatFormatting.AQUA));
+            tooltip.add(Component.literal("Right-click for Territory & Ship guide").withStyle(ChatFormatting.GRAY));
+        }
     }
 
     public enum TerritoryCoreProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
