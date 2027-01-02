@@ -1,0 +1,62 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "03_steel_and_relics"
+	group: "1000000000000001"
+	icon: {
+		id: "createdieselgenerators:diesel_engine"
+	}
+	id: "0300000000000000"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Use &eCreate Heated Mixing&r (`Iron Ingot + Brass Ingot + Melon Essence -> 3x Melon Alloy Ingot`) to triple your alloy output over hand crafting!"
+			]
+			id: "0300000000000001"
+			rewards: [
+				{ count: 4, id: "0300000000000101", item: { id: "watermelonia_machines:juice_cell" }, type: "item" }
+				{ id: "0300000000000102", type: "xp", xp: 60 }
+			]
+			shape: "hexagon"
+			tasks: [{ count: 8L, id: "0300000000000201", item: { id: "watermelonia_machines:melon_alloy_ingot" }, type: "item" }]
+			title: "Heated Melon Alloy"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0300000000000001"]
+			description: [
+				"Distill &aRefined Melon Ethanol&r (`Sugar + Melon Slice + Glass Bottle + Melon Essence`) to fuel your liquid bio-diesel pipeline."
+			]
+			id: "0300000000000002"
+			rewards: [
+				{ count: 1, id: "0300000000000103", item: { id: "watermelonia_machines:tier_alloy_upgrade" }, type: "item" }
+				{ id: "0300000000000104", type: "xp", xp: 75 }
+			]
+			tasks: [{ count: 8L, id: "0300000000000202", item: { id: "watermelonia_logistics:refined_melon_ethanol" }, type: "item" }]
+			title: "Refined Melon Ethanol"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0300000000000002"]
+			description: [
+				"Assemble a &eCreate: Diesel Generators Diesel Engine&r (or &eHardened Motor&r) to drive heavy rotational SU and industrial automation."
+			]
+			id: "0300000000000003"
+			rewards: [
+				{ count: 8, id: "0300000000000105", item: { id: "minecraft:diamond" }, type: "item" }
+				{ id: "0300000000000106", type: "xp", xp: 100 }
+			]
+			shape: "gear"
+			tasks: [{ id: "0300000000000203", item: { id: "createdieselgenerators:diesel_engine" }, type: "item" }]
+			title: "Mega-Diesel Torque"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Create Heated Mixing 3x Melon Alloy, Refined Ethanol, and Diesel Engines."]
+	title: "Ch. III: Melon-Diesel Refinery & Motors"
+}

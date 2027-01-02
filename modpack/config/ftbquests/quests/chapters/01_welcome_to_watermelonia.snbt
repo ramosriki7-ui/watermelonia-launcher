@@ -1,0 +1,41 @@
+{
+  default_hide_dependency_lines: false
+  default_quest_shape: "hexagon"
+  filename: "01_welcome_to_watermelonia"
+  group: ""
+  icon: "watermelonia_warfront:citadel_spawn_core"
+  id: "0100000000000001"
+  order_index: 0
+  quests: [
+    {
+      description: ["Right-click the glowing emerald Watermelonia Citadel Core at Spawn (0, 121, 0) for the live guide."]
+      id: "0100000000000010"
+      rewards: [{ count: 8, id: "0100000000000110", item: "minecraft:cooked_beef", type: "item" }]
+      tasks: [{ block: "watermelonia_warfront:citadel_spawn_core", id: "0100000000000210", observe_type: 0, timer: 0L, to_observe: "watermelonia_warfront:citadel_spawn_core", type: "observation" }]
+      title: "Welcome to the Tower"
+      x: 0.0d
+      y: 0.0d
+    }
+    {
+      description: ["Chat @Sprocket or walk near him at Spawn — he's your Chief Spawn Guide & Field Scout."]
+      dependencies: ["0100000000000010"]
+      id: "0100000000000011"
+      rewards: [{ count: 16, id: "0100000000000111", item: "minecraft:torch", type: "item" }]
+      tasks: [{ id: "0100000000000211", title: "Meet Sprocket at Spawn", type: "checkmark" }]
+      title: "Meet Sprocket"
+      x: 2.0d
+      y: 0.0d
+    }
+    {
+      description: ["Craft a Waystone or visit the SE Hangar (18.5, 121, 32.5) to meet MelonOps the Shipwright."]
+      dependencies: ["0100000000000011"]
+      id: "0100000000000012"
+      rewards: [{ count: 2, id: "0100000000000112", item: "minecraft:diamond", type: "item" }]
+      tasks: [{ id: "0100000000000212", title: "Visit SE Hangar (MelonOps)", type: "checkmark" }]
+      title: "Visit the Hangar"
+      x: 4.0d
+      y: 0.0d
+    }
+  ]
+  title: "Welcome to Watermelonia"
+}

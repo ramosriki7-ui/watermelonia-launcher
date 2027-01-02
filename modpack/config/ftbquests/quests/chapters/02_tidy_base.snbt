@@ -1,0 +1,62 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "02_tidy_base"
+	group: "1000000000000001"
+	icon: {
+		id: "watermelonia_machines:melon_juicer"
+	}
+	id: "0200000000000000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Craft a &aMelon Juicer&r and right-click it with whole Melons (`1 Melon -> 5 Melon Essence`) or Melon Slices (`2 -> 1`) to jumpstart bio-refining before Create Heated Mixing."
+			]
+			id: "0200000000000001"
+			rewards: [
+				{ count: 2, id: "0200000000000101", item: { id: "watermelonia_agriculture:growth_accelerator_block" }, type: "item" }
+				{ id: "0200000000000102", type: "xp", xp: 50 }
+			]
+			shape: "hexagon"
+			tasks: [{ id: "0200000000000201", item: { id: "watermelonia_machines:melon_juicer" }, type: "item" }]
+			title: "Hand-Crushed Essence"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0200000000000001"]
+			description: [
+				"Build a &aBio-Melon Generator&r — outputs &e40 FE/t&r passively and surges to &a320 FE/t&r when fed Melon Slices or Melon Essence, pushing real FE into adjacent motors and cables!"
+			]
+			id: "0200000000000002"
+			rewards: [
+				{ count: 4, id: "0200000000000103", item: { id: "createaddition:large_connector" }, type: "item" }
+				{ count: 2, id: "0200000000000104", item: { id: "createaddition:gold_spool" }, type: "item" }
+			]
+			shape: "gear"
+			tasks: [{ id: "0200000000000202", item: { id: "watermelonia_machines:bio_melon_generator" }, type: "item" }]
+			title: "320 FE/t Bio-Generator"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0200000000000002"]
+			description: [
+				"Wire FE power via a &eCreate Additions Connector&r into the overhead Electric Motor at &b(11, 128, -8)&r to bring the 4-floor Tower Elevator online."
+			]
+			id: "0200000000000003"
+			rewards: [
+				{ count: 6, id: "0200000000000105", item: { id: "minecraft:diamond" }, type: "item" }
+				{ id: "0200000000000106", type: "xp", xp: 75 }
+			]
+			tasks: [{ id: "0200000000000203", item: { id: "createaddition:connector" }, type: "item" }]
+			title: "Power the Tower Elevator"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Crush Melon Essence, generate 320 FE/t, and power the Tower Elevator."]
+	title: "Ch. II: Courtyard Bio-Factory & Elevator"
+}

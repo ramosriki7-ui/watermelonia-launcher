@@ -1,0 +1,62 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "05_open_road"
+	group: "1000000000000002"
+	icon: {
+		id: "watermelonia_aviation:sky_dock_beacon"
+	}
+	id: "0500000000000000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Pave your factory-to-hangar roads with &aCompressed Rind Asphalt&r — walking or sprinting on it grants real &bSpeed II&r (and &bSpeed III&r on Inductive Lane Markers)!"
+			]
+			id: "0500000000000001"
+			rewards: [
+				{ count: 4, id: "0500000000000101", item: { id: "watermelonia_aviation:aero_fuel_canister" }, type: "item" }
+				{ id: "0500000000000102", type: "xp", xp: 75 }
+			]
+			shape: "hexagon"
+			tasks: [{ count: 32L, id: "0500000000000201", item: { id: "watermelonia_logistics:compressed_rind_asphalt" }, type: "item" }]
+			title: "High-Speed Rind Highway"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0500000000000001"]
+			description: [
+				"Place a &aSky-Dock Beacon&r on your landing pad — projects a live &eSlow Falling&r landing cushion up to 18 blocks above the pad!"
+			]
+			id: "0500000000000002"
+			rewards: [
+				{ count: 2, id: "0500000000000103", item: { id: "create:super_glue" }, type: "item" }
+				{ id: "0500000000000104", type: "xp", xp: 90 }
+			]
+			tasks: [{ id: "0500000000000202", item: { id: "watermelonia_aviation:sky_dock_beacon" }, type: "item" }]
+			title: "Cushioned Sky-Dock"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0500000000000002"]
+			description: [
+				"Save &b4x Diamond Blocks&r (`36 Diamonds` for a T1 Muscle Car up to `144 Diamonds` for a Broadside Cannon Dreadnought) and visit &aMelonOps&r at SE Hangar &e(18.5, 121.0, 32.5)&r!"
+			]
+			id: "0500000000000003"
+			rewards: [
+				{ count: 12, id: "0500000000000105", item: { id: "minecraft:diamond" }, type: "item" }
+				{ id: "0500000000000106", type: "xp", xp: 125 }
+			]
+			shape: "gear"
+			tasks: [{ count: 4L, id: "0500000000000203", item: { id: "minecraft:diamond_block" }, type: "item" }]
+			title: "MelonOps Fleet Commission"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Speed-boosted Rind Asphalt, Sky-Dock Beacons, and MelonOps Diamond Fleet."]
+	title: "Ch. V: Sky-Fleet Hangar & Highway"
+}

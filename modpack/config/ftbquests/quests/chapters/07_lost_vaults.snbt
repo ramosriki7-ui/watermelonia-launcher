@@ -1,0 +1,62 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "07_lost_vaults"
+	group: "1000000000000002"
+	icon: {
+		id: "watermelonia_frontier:sovereign_melon_geode"
+	}
+	id: "0700000000000000"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Forge a &aSeed-Forged Keycard&r from Gold, a Seed Circuit, and a T2 Alloy Upgrade to unlock Alpine Seed Vault expeditions."
+			]
+			id: "0700000000000001"
+			rewards: [
+				{ count: 1, id: "0700000000000101", item: { id: "watermelonia_citadel:rind_vending_kiosk" }, type: "item" }
+				{ id: "0700000000000102", type: "xp", xp: 100 }
+			]
+			shape: "hexagon"
+			tasks: [{ id: "0700000000000201", item: { id: "watermelonia_frontier:seed_forged_keycard" }, type: "item" }]
+			title: "Vault Keycard"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0700000000000001"]
+			description: [
+				"Explore outer &eLootr&r dungeons and Alpine Seed Vaults to recover an un-craftable &dSovereign Melon Geode&r relic!"
+			]
+			id: "0700000000000002"
+			rewards: [
+				{ count: 1, id: "0700000000000103", item: { id: "watermelonia_citadel:seed_forged_omnipouch" }, type: "item" }
+				{ id: "0700000000000104", type: "xp", xp: 150 }
+			]
+			tasks: [{ id: "0700000000000202", item: { id: "watermelonia_frontier:sovereign_melon_geode" }, type: "item" }]
+			title: "Sovereign Vault Relic"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0700000000000002"]
+			description: [
+				"Use your &dSovereign Melon Geode&r, Diamond Blocks, and Mekanism Steel to craft the gated &bDiamond Melon Seed&r and fund T4 Spacefleet commissions (`216-288 Diamonds`)!"
+			]
+			id: "0700000000000003"
+			rewards: [
+				{ count: 24, id: "0700000000000105", item: { id: "minecraft:diamond" }, type: "item" }
+				{ id: "0700000000000106", type: "xp", xp: 200 }
+			]
+			shape: "gear"
+			tasks: [{ id: "0700000000000203", item: { id: "watermelonia_agriculture:diamond_melon_seed" }, type: "item" }]
+			title: "Gated Diamond Botany"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Crack Lootr Vaults for Sovereign Geodes and unlock Diamond Melon Botany."]
+	title: "Ch. VII: Deep Vault Relics & Diamond Botany"
+}

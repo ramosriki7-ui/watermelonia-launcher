@@ -1,0 +1,62 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "08_crown_jewel"
+	group: "1000000000000002"
+	icon: {
+		id: "watermelonia_industry:sovereign_juice_reactor"
+	}
+	id: "0800000000000000"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Launch off-world via &bNorthstar&r (`216-288 Diamonds` at MelonOps Hangar) to harvest Moon &bLunar Sapphire Crystals&r and Mars &cMartian Steel Ingots&r for your &dT4 Sovereign Upgrade&r!"
+			]
+			id: "0800000000000001"
+			rewards: [
+				{ count: 1, id: "0800000000000101", item: { id: "watermelonia_citadel:hall_trophy_plaque" }, type: "item" }
+				{ id: "0800000000000102", type: "xp", xp: 250 }
+			]
+			shape: "hexagon"
+			tasks: [{ id: "0800000000000201", item: { id: "watermelonia_machines:tier_sovereign_upgrade" }, type: "item" }]
+			title: "Off-World Sovereign Chip"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0800000000000001"]
+			description: [
+				"Assemble a &bCryo-Juice Radiator&r (`Blue Ice + Juice Cell + Melon Alloy`) to supercool your reactor core."
+			]
+			id: "0800000000000002"
+			rewards: [
+				{ count: 8, id: "0800000000000103", item: { id: "minecraft:diamond_block" }, type: "item" }
+				{ id: "0800000000000104", type: "xp", xp: 300 }
+			]
+			tasks: [{ id: "0800000000000202", item: { id: "watermelonia_industry:cryo_juice_radiator" }, type: "item" }]
+			title: "Cryo-Juice Supercooling"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0800000000000002"]
+			description: [
+				"Ignite the &dSovereign Juice Reactor&r — generates &a12,000 FE/t&r standalone and surges to &b24,000 FE/t&r when placed directly beside a &bCryo-Juice Radiator&r!"
+			]
+			id: "0800000000000003"
+			rewards: [
+				{ count: 1, id: "0800000000000105", item: { id: "create_better_motors:nitro_motor" }, type: "item" }
+				{ id: "0800000000000106", type: "xp", xp: 500 }
+			]
+			shape: "gear"
+			tasks: [{ id: "0800000000000203", item: { id: "watermelonia_industry:sovereign_juice_reactor" }, type: "item" }]
+			title: "24,000 FE/t Sovereign Reactor"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Northstar Moon & Mars metals, Cryo-Radiator synergy, and 24,000 FE/t Sovereign Mastery."]
+	title: "Ch. VIII: Northstar Space & Sovereign Reactor"
+}

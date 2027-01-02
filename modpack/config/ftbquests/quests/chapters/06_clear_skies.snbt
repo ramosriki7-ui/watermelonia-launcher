@@ -1,0 +1,65 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "06_clear_skies"
+	group: "1000000000000002"
+	icon: {
+		id: "watermelonia_defense:sentry_frame"
+	}
+	id: "0600000000000000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Combine &eAE2 Engineering Processors&r, &ePowah! Energized Steel&r, Diamonds, and your T2 Upgrade into a &aT3 Seed-Forged Upgrade&r."
+			]
+			id: "0600000000000001"
+			rewards: [
+				{ count: 16, id: "0600000000000101", item: { id: "watermelonia_defense:bunker_blast_plate" }, type: "item" }
+				{ id: "0600000000000102", type: "xp", xp: 100 }
+			]
+			shape: "hexagon"
+			tasks: [{ id: "0600000000000201", item: { id: "watermelonia_machines:tier_seed_forged_upgrade" }, type: "item" }]
+			title: "T3 Seed-Forged Tech"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0600000000000001"]
+			description: [
+				"Deploy live &aSentry Frames&r (auto-targets hostiles within 16b LOS every 20 ticks!) paired with a &aRepair Beacon Core&r (mends armor & held tools within 10b every 40 ticks!)."
+			]
+			id: "0600000000000002"
+			rewards: [
+				{ count: 4, id: "0600000000000103", item: { id: "createbigcannons:he_shell" }, type: "item" }
+				{ id: "0600000000000104", type: "xp", xp: 120 }
+			]
+			tasks: [
+				{ count: 2L, id: "0600000000000202", item: { id: "watermelonia_defense:sentry_frame" }, type: "item" }
+				{ id: "0600000000000203", item: { id: "watermelonia_defense:repair_beacon_core" }, type: "item" }
+			]
+			title: "Live Sentries & Repair Core"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0600000000000002"]
+			description: [
+				"Crown your bastion with a &eCreate Big Cannons Cannon Mount&r (or &eShieldGrid Shield Projector&r) for heavy siege overwatch."
+			]
+			id: "0600000000000003"
+			rewards: [
+				{ count: 16, id: "0600000000000105", item: { id: "minecraft:diamond" }, type: "item" }
+				{ id: "0600000000000106", type: "xp", xp: 150 }
+			]
+			shape: "gear"
+			tasks: [{ id: "0600000000000204", item: { id: "createbigcannons:cannon_mount" }, type: "item" }]
+			title: "Heavy Artillery Bastion"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["T3 Seed-Forged tech, live Sentry Turrets, Repair Beacons, and Big Cannons."]
+	title: "Ch. VI: Automated Garrison & Big Cannons"
+}

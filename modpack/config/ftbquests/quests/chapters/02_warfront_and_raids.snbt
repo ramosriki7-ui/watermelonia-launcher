@@ -1,0 +1,61 @@
+{
+  default_hide_dependency_lines: false
+  default_quest_shape: "rsquare"
+  filename: "02_warfront_and_raids"
+  group: ""
+  icon: "watermelonia_warfront:sovereign_territory_core"
+  id: "0200000000000001"
+  order_index: 1
+  quests: [
+    {
+      description: ["Craft a Rind Territory Core and place it outside the 128m Spawn safe zone to claim your base or flying ship."]
+      id: "0200000000000010"
+      rewards: [{ count: 8, id: "0200000000000110", item: "watermelonia_machines:rind_plate", type: "item" }]
+      tasks: [{ id: "0200000000000210", item: "watermelonia_warfront:rind_territory_core", type: "item" }]
+      title: "Claim Your Ground"
+      x: 0.0d
+      y: 0.0d
+    }
+    {
+      description: ["Feed Rind Plates, Melon Alloy, or Diamonds directly (or via hoppers/Create belts/AE2!) to pay daily upkeep."]
+      dependencies: ["0200000000000010"]
+      id: "0200000000000011"
+      rewards: [{ count: 2, id: "0200000000000111", item: "watermelonia_arsenal:rind_runestone", type: "item" }]
+      tasks: [{ id: "0200000000000211", item: "watermelonia_defense:turret_targeting_chip", type: "item" }]
+      title: "Automate Defense"
+      x: 2.0d
+      y: 0.0d
+    }
+    {
+      description: ["PvP kills drop Sovereign Dog Tags. Redeem them at any Bounty Board for Diamonds!"]
+      dependencies: ["0200000000000010"]
+      id: "0200000000000012"
+      rewards: [{ count: 4, id: "0200000000000112", item: "minecraft:diamond", type: "item" }]
+      tasks: [{ id: "0200000000000212", item: "watermelonia_arsenal:bounty_board", type: "item" }]
+      title: "Bounty Hunter"
+      x: 0.0d
+      y: 2.0d
+    }
+    {
+      description: ["Craft the 48m Thermal Scope, Cluster Seed Grenades, or Arcane Breacher Charge to scout and breach rival cores."]
+      dependencies: ["0200000000000011"]
+      id: "0200000000000013"
+      rewards: [{ count: 4, id: "0200000000000113", item: "watermelonia_arsenal:cluster_seed_grenade", type: "item" }]
+      tasks: [{ id: "0200000000000213", item: "watermelonia_arsenal:juice_thermal_scope", type: "item" }]
+      title: "Recon & Breach"
+      x: 4.0d
+      y: 0.0d
+    }
+    {
+      description: ["Wield the Sovereign Juice Grimoire (Sneak+RClick cycles WARD/BLINK/BURST/PULSE; hold RClick to cast)."]
+      dependencies: ["0200000000000013"]
+      id: "0200000000000014"
+      rewards: [{ count: 8, id: "0200000000000114", item: "minecraft:diamond", type: "item" }]
+      tasks: [{ id: "0200000000000214", item: "watermelonia_arsenal:sovereign_juice_grimoire", type: "item" }]
+      title: "Sovereign Arcana"
+      x: 6.0d
+      y: 0.0d
+    }
+  ]
+  title: "Warfront & Raiding"
+}

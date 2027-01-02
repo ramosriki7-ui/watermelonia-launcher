@@ -1,0 +1,66 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "01_fresh_slice"
+	group: "1000000000000001"
+	icon: {
+		id: "watermelonia_machines:rind_plate"
+	}
+	id: "0100000000000000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Welcome to &aWatermelonia v4.0&r on &lplay.watermelonia.org&r!"
+				"Raid instanced &eLootr&r caches around the Tower and smelt &e32x Iron Ingots&r to establish your survival footing."
+			]
+			icon: { id: "minecraft:iron_ingot" }
+			id: "0100000000000001"
+			rewards: [
+				{ count: 4, id: "0100000000000101", item: { id: "minecraft:iron_block" }, type: "item" }
+				{ id: "0100000000000102", type: "xp", xp: 35 }
+			]
+			shape: "hexagon"
+			subtitle: "Lootr caches & tower iron smelting."
+			tasks: [{ count: 32L, id: "0100000000000201", item: { id: "minecraft:iron_ingot" }, type: "item" }]
+			title: "Iron Footing"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0100000000000001"]
+			description: [
+				"Combine &aMelon Slices&r and &fIron Ingots&r (`2 + 2 -> 4`) into &aRind Plates&r — the T1 structural backbone of the Watermelonia machine suite."
+			]
+			id: "0100000000000002"
+			rewards: [
+				{ count: 16, id: "0100000000000103", item: { id: "minecraft:cooked_beef" }, type: "item" }
+				{ id: "0100000000000104", type: "xp", xp: 40 }
+			]
+			tasks: [{ count: 4L, id: "0100000000000202", item: { id: "watermelonia_machines:rind_plate" }, type: "item" }]
+			title: "First Rind Plates"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0100000000000002"]
+			description: [
+				"Craft a starter &eSophisticated Backpack&r early so dungeon runs never clog your inventory."
+				"Tip: Press &eB&r to open your backpack anywhere, and &eH&r to open the graphical &aWatermelonia Quest Codex&r."
+			]
+			id: "0100000000000003"
+			rewards: [
+				{ count: 4, id: "0100000000000105", item: { id: "minecraft:diamond" }, type: "item" }
+				{ id: "0100000000000106", type: "xp", xp: 60 }
+			]
+			shape: "gear"
+			tasks: [{ id: "0100000000000203", item: { id: "sophisticatedbackpacks:backpack" }, type: "item" }]
+			title: "Pack a Bag"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["Raid Lootr caches, smelt Iron, forge Rind Plates, and pack a Backpack."]
+	title: "Ch. I: Arrival & Iron Footing"
+}

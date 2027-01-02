@@ -1,0 +1,31 @@
+{
+  default_hide_dependency_lines: false
+  default_quest_shape: "circle"
+  filename: "03_ships_and_space"
+  group: ""
+  icon: "watermelonia_aviation:sky_dock_beacon"
+  id: "0300000000000001"
+  order_index: 2
+  quests: [
+    {
+      description: ["Mount a Territory Core on any Create Aeronautics / Sable ship for a compact moving claim bubble!"]
+      id: "0300000000000010"
+      rewards: [{ count: 8, id: "0300000000000110", item: "watermelonia_aviation:rind_hull_plating", type: "item" }]
+      tasks: [{ id: "0300000000000210", item: "watermelonia_aviation:altitude_thruster", type: "item" }]
+      title: "Take to the Skies"
+      x: 0.0d
+      y: 0.0d
+    }
+    {
+      description: ["Build a Sky-Dock Beacon and Mooring Cleat for safe parking and refueling."]
+      dependencies: ["0300000000000010"]
+      id: "0300000000000011"
+      rewards: [{ count: 4, id: "0300000000000111", item: "watermelonia_aviation:aero_fuel_canister", type: "item" }]
+      tasks: [{ id: "0300000000000211", item: "watermelonia_aviation:sky_dock_beacon", type: "item" }]
+      title: "Sky-Dock Logistics"
+      x: 2.0d
+      y: 0.0d
+    }
+  ]
+  title: "Skyships & Space"
+}
