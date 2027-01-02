@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Watermelonia Warfront — Live Territories</title>
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#0b1117; color:#e6edf3; padding:16px; }
+    header { display:flex; justify-content:space-between; align-items:center; max-width:720px; margin:0 auto 14px; }
+    h1 { font-size:18px; margin:0; color:#34d399; }
+    #wf-count { font-size:13px; color:#8b949e; }
+    #wf-list { max-width:720px; margin:0 auto; display:grid; gap:10px; }
+    .wf-card { background:#161b22; border:1px solid #30363d; border-left:4px solid #34d399; border-radius:10px; padding:12px 14px; }
+    .wf-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+    .wf-meta, .wf-foot { font-size:12px; color:#9da7b3; margin:4px 0; }
+    .wf-bar { height:6px; background:#21262d; border-radius:999px; overflow:hidden; margin:6px 0; }
+    .wf-fill { height:100%; transition:width 0.3s ease; }
+    .wf-badge { font-size:10px; font-weight:700; padding:2px 6px; border-radius:999px; margin-left:6px; }
+    .wf-green { background:#064e3b; color:#6ee7b7; }
+    .wf-gold { background:#78350f; color:#fcd34d; }
+    .wf-red { background:#7f1d1d; color:#fca5a5; }
+    .wf-cyan { background:#164e63; color:#67e8f9; }
+    .wf-empty { color:#8b949e; text-align:center; padding:24px; background:#161b22; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Watermelonia Warfront — Live Territories</h1>
+    <span id="wf-count">loading...</span>
+  </header>
+  <div id="wf-list"></div>
+  <script src="./warfront-map-overlay.js"></script>
+</body>
+</html>
