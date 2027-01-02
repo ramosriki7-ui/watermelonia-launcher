@@ -1,1 +1,11 @@
-{ "variants": { "": { "model": "watermelonia_arsenal:block/arcane_breacher_charge" } } }
+{
+  "variants": {
+    "fuse=0": { "model": "watermelonia_arsenal:block/arcane_breacher_charge" },
+    "fuse=1": { "model": "watermelonia_arsenal:block/arcane_breacher_charge" },
+    "fuse=2": { "model": "watermelonia_arsenal:block/arcane_breacher_charge" },
+    "fuse=3": { "model": "watermelonia_arsenal:block/arcane_breacher_charge" },
+    "fuse=4": { "model": "watermelonia_arsenal:block/arcane_breacher_charge" },
+    "fuse=5": { "model": "watermelonia_arsenal:block/arcane_breacher_charge" },
+    "fuse=6": { "model": "watermelonia_arsenal:block/arcane_breacher_charge" }
+  }
+}

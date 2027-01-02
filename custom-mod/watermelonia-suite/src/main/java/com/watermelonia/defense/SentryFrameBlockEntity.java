@@ -42,6 +42,7 @@ public class SentryFrameBlockEntity extends BlockEntity {
     private static final double MUZZLE_OFFSET = 0.65;
 
     private int cooldown = 0;
+    private int targetMode = 0; // 0 = Hostiles Only, 1 = Non-Members (PvP), 2 = Hostiles & Non-Members
     private float targetYaw = 0.0f;
     private float targetPitch = 0.0f;
     private boolean hasTarget = false;
@@ -67,6 +68,15 @@ public class SentryFrameBlockEntity extends BlockEntity {
         return recoilTicks;
     }
 
+    public int getTargetMode() {
+        return targetMode;
+    }
+
+    public void setTargetMode(int mode) {
+        this.targetMode = Math.floorMod(mode, 3);
+        setChanged();
+    }
+
     public static void clientTick(Level level, BlockPos pos, BlockState state, SentryFrameBlockEntity blockEntity) {
         if (blockEntity.recoilTicks > 0) {
             blockEntity.recoilTicks--;
@@ -88,10 +98,24 @@ public class SentryFrameBlockEntity extends BlockEntity {
         Vec3 origin = Vec3.atCenterOf(pos);
         AABB searchBox = new AABB(pos).inflate(RANGE);
 
+        final int mode = blockEntity.targetMode;
+        final com.watermelonia.warfront.TerritoryCoreBlockEntity claim =
+                com.watermelonia.warfront.TerritoryManager.claimAt(
+                        serverLevel, com.watermelonia.warfront.compat.SableBridge.toWorldPos(serverLevel, pos));
+        final boolean inSpawn = com.watermelonia.warfront.TerritoryManager.inSpawn(
+                serverLevel, com.watermelonia.warfront.compat.SableBridge.toWorldPos(serverLevel, pos));
+
         List<LivingEntity> hostiles = serverLevel.getEntitiesOfClass(
                 LivingEntity.class,
                 searchBox,
-                entity -> entity instanceof Enemy && entity.isAlive()
+                entity -> {
+                    if (!entity.isAlive()) return false;
+                    if (entity instanceof net.minecraft.world.entity.player.Player p) {
+                        if (inSpawn || mode == 0 || p.isCreative() || p.isSpectator()) return false;
+                        return claim == null || !claim.isMember(p.getUUID());
+                    }
+                    return mode != 1 && entity instanceof Enemy;
+                }
         );
         if (hostiles.isEmpty()) {
             if (blockEntity.hasTarget) {
@@ -163,6 +187,7 @@ public class SentryFrameBlockEntity extends BlockEntity {
         tag.putFloat("TargetPitch", targetPitch);
         tag.putBoolean("HasTarget", hasTarget);
         tag.putInt("RecoilTicks", recoilTicks);
+        tag.putInt("TargetMode", targetMode);
     }
 
     @Override
@@ -172,6 +197,7 @@ public class SentryFrameBlockEntity extends BlockEntity {
         targetPitch = tag.getFloat("TargetPitch");
         hasTarget = tag.getBoolean("HasTarget");
         recoilTicks = tag.getInt("RecoilTicks");
+        targetMode = tag.getInt("TargetMode");
     }
 
     @Override

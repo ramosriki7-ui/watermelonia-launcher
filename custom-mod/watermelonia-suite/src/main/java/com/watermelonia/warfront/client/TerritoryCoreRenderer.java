@@ -85,6 +85,23 @@ public class TerritoryCoreRenderer implements BlockEntityRenderer<TerritoryCoreB
             ring(ps, vc, radius, 0.018f, r, g, b, 0.9f, full);
             ps.popPose();
         }
+
+        // Diegetic floating HP bar (Strangeways-style world indicator, visible from all sides)
+        if (be.isActive() && be.getMaxHealth() > 0) {
+            float frac = Math.max(0.0f, Math.min(1.0f, (float) be.getHealth() / (float) be.getMaxHealth()));
+            float hr = frac > 0.5f ? (1.0f - frac) * 2.0f : 1.0f;
+            float hg = frac > 0.5f ? 0.95f : frac * 1.9f;
+            float barW = 0.42f;
+            ps.pushPose();
+            ps.translate(0.0, 0.52, 0.0);
+            ps.mulPose(Axis.YP.rotationDegrees(-time * 0.45f));
+            // dark backing track
+            box(ps, vc, -barW, -0.025f, -0.015f, barW, 0.025f, 0.015f, 0.08f, 0.1f, 0.12f, 0.65f, full);
+            // glowing filled bar
+            float fillEnd = -barW + (barW * 2.0f * frac);
+            box(ps, vc, -barW + 0.01f, -0.018f, -0.02f, Math.max(-barW + 0.02f, fillEnd), 0.018f, 0.02f, hr, hg, 0.18f, 0.95f, full);
+            ps.popPose();
+        }
         ps.popPose();
     }
 

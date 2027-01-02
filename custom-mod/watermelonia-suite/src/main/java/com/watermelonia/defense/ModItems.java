@@ -19,7 +19,7 @@ public class ModItems {
             () -> new SupplyDropFlareItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
     public static final DeferredItem<Item> TURRET_TARGETING_CHIP = ITEMS.register("turret_targeting_chip",
-            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+            () -> new TurretTargetingChipItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<Item> DEFENSE_ARMOR_PLATE = ITEMS.register("defense_armor_plate",
             () -> new Item(new Item.Properties().rarity(Rarity.COMMON)));

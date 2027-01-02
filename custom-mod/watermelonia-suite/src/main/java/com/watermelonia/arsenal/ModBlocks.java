@@ -19,11 +19,19 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.WOOD)));
 
-    public static final DeferredBlock<Block> ARENA_RIND_TOTEM = registerArsenalBlock(
-            "arena_rind_totem", 6.0f, 120.0f, 12, SoundType.AMETHYST);
+    public static final DeferredBlock<Block> ARENA_RIND_TOTEM = BLOCKS.register("arena_rind_totem",
+            () -> new ArenaRindTotemBlock(BlockBehaviour.Properties.of()
+                    .strength(6.0f, 120.0f)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> state.getValue(ArenaRindTotemBlock.ACTIVE) ? 15 : 8)
+                    .sound(SoundType.AMETHYST)));
 
-    public static final DeferredBlock<Block> ARCANE_BREACHER_CHARGE = registerArsenalBlock(
-            "arcane_breacher_charge", 3.0f, 15.0f, 0, SoundType.METAL);
+    public static final DeferredBlock<Block> ARCANE_BREACHER_CHARGE = BLOCKS.register("arcane_breacher_charge",
+            () -> new ArcaneBreacherChargeBlock(BlockBehaviour.Properties.of()
+                    .strength(3.0f, 15.0f)
+                    .requiresCorrectToolForDrops()
+                    .lightLevel(state -> 4 + state.getValue(ArcaneBreacherChargeBlock.FUSE))
+                    .sound(SoundType.METAL)));
 
     private static DeferredBlock<Block> registerArsenalBlock(
             String name, float hardness, float resistance, int lightLevel, SoundType soundType) {

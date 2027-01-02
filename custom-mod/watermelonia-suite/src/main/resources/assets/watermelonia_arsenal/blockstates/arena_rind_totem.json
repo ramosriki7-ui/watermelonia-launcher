@@ -1,1 +1,6 @@
-{ "variants": { "": { "model": "watermelonia_arsenal:block/arena_rind_totem" } } }
+{
+  "variants": {
+    "active=false": { "model": "watermelonia_arsenal:block/arena_rind_totem" },
+    "active=true":  { "model": "watermelonia_arsenal:block/arena_rind_totem" }
+  }
+}
